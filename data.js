@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════
    UTM Timetable Generator — data.js
-   Re-parsed with correct slot durations
+   Generated via Standalone Parser
    Total courses: 143
 ═══════════════════════════════════════════════ */
 
@@ -11,11 +11,19 @@ const COURSES = {
       "S1": [
         {
           "day": "Monday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
+          "time_start": "10:00",
           "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
+          "lecturer": "I-sitihajara",
+          "venue": "I-BT4"
+        },
+        {
+          "day": "Thursday",
+          "time_start": "12:00",
+          "duration": 2,
+          "section": "S1 T",
+          "type": "Tutorial",
           "lecturer": "I-sitihajara",
           "venue": "I-BT4"
         }
@@ -34,41 +42,19 @@ const COURSES = {
       "S1": [
         {
           "day": "Tuesday",
-          "time_start": "03:00 - 04:00",
-          "time_end": "06:00 - 07:00",
-          "duration": 3,
+          "time_start": "04:00",
+          "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
           "lecturer": "I-sfadzlun",
           "venue": "I-B8-T2-GS"
-        },
-        {
-          "day": "Thursday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
-          "section": "S6 K",
-          "type": "Lecture",
-          "lecturer": "I-suriati",
-          "venue": "I-BT2"
         }
       ],
       "S6": [
         {
-          "day": "Tuesday",
-          "time_start": "03:00 - 04:00",
-          "time_end": "06:00 - 07:00",
-          "duration": 3,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-sfadzlun",
-          "venue": "I-B8-T2-GS"
-        },
-        {
           "day": "Thursday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
+          "time_start": "08:00",
+          "duration": 2,
           "section": "S6 K",
           "type": "Lecture",
           "lecturer": "I-suriati",
@@ -88,24 +74,22 @@ const COURSES = {
     "sections": {
       "S1": [
         {
+          "day": "Thursday",
+          "time_start": "02:00",
+          "duration": 2,
+          "section": "S1 T",
+          "type": "Tutorial",
+          "lecturer": "I-sitihajara",
+          "venue": "I-BT3"
+        },
+        {
           "day": "Friday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
+          "time_start": "10:00",
           "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
           "lecturer": "I-sitihajara",
           "venue": "I-BT4"
-        },
-        {
-          "day": "Thursday",
-          "time_start": "01:00 - 02:00",
-          "time_end": "04:00 - 05:00",
-          "duration": 3,
-          "section": "S1 T",
-          "type": "Tutorial",
-          "lecturer": "I-sitihajara",
-          "venue": "I-BT3"
         }
       ]
     },
@@ -117,40 +101,27 @@ const COURSES = {
       "S1": [
         {
           "day": "Tuesday",
-          "time_start": "11:00 - 12:00",
-          "time_end": "01:00 - 02:00",
+          "time_start": "11:00",
           "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
           "lecturer": "I-nordiana",
-          "venue": "I-PERP-BT1-"
+          "venue": "Unknown"
         },
         {
           "day": "Thursday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "01:00 - 02:00",
-          "duration": 3,
+          "time_start": "10:00",
+          "duration": 2,
           "section": "S1 A",
           "type": "Lab/Amali",
           "lecturer": "I-nordiana",
-          "venue": "I-MKK-ARA"
+          "venue": "Unknown"
         }
       ],
       "S2": [
         {
-          "day": "Tuesday",
-          "time_start": "11:00 - 12:00",
-          "time_end": "01:00 - 02:00",
-          "duration": 2,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-nordiana",
-          "venue": "I-PERP-BT1-"
-        },
-        {
           "day": "Thursday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "10:00 - 11:00",
+          "time_start": "08:00",
           "duration": 2,
           "section": "S2 A",
           "type": "Lab/Amali",
@@ -160,19 +131,8 @@ const COURSES = {
       ],
       "S5": [
         {
-          "day": "Tuesday",
-          "time_start": "11:00 - 12:00",
-          "time_end": "01:00 - 02:00",
-          "duration": 2,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-nordiana",
-          "venue": "I-PERP-BT1-"
-        },
-        {
           "day": "Friday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "10:00 - 11:00",
+          "time_start": "08:00",
           "duration": 2,
           "section": "S5 A",
           "type": "Lab/Amali",
@@ -182,20 +142,9 @@ const COURSES = {
       ],
       "S6": [
         {
-          "day": "Tuesday",
-          "time_start": "11:00 - 12:00",
-          "time_end": "01:00 - 02:00",
-          "duration": 2,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-nordiana",
-          "venue": "I-PERP-BT1-"
-        },
-        {
           "day": "Friday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "01:00 - 02:00",
-          "duration": 3,
+          "time_start": "10:00",
+          "duration": 2,
           "section": "S6 A",
           "type": "Lab/Amali",
           "lecturer": "I-zarin",
@@ -211,9 +160,8 @@ const COURSES = {
       "S9": [
         {
           "day": "Tuesday",
-          "time_start": "12:00 - 01:00",
-          "time_end": "05:00 - 06:00",
-          "duration": 5,
+          "time_start": "02:00",
+          "duration": 2,
           "section": "S9 K",
           "type": "Lecture",
           "lecturer": "I-liyap",
@@ -221,13 +169,12 @@ const COURSES = {
         },
         {
           "day": "Thursday",
-          "time_start": "12:00 - 01:00",
-          "time_end": "03:00 - 04:00",
-          "duration": 3,
+          "time_start": "02:00",
+          "duration": 2,
           "section": "S9 A",
           "type": "Lab/Amali",
           "lecturer": "I-liyap",
-          "venue": "I-MKK-ARA"
+          "venue": "Unknown"
         }
       ]
     },
@@ -244,9 +191,8 @@ const COURSES = {
       "S3": [
         {
           "day": "Wednesday",
-          "time_start": "11:00 - 12:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 1,
+          "time_start": "10:00",
+          "duration": 2,
           "section": "S3 K",
           "type": "Lecture",
           "lecturer": "I-radiah",
@@ -254,9 +200,8 @@ const COURSES = {
         },
         {
           "day": "Friday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
+          "time_start": "08:00",
+          "duration": 2,
           "section": "S3 A",
           "type": "Lab/Amali",
           "lecturer": "I-radiah",
@@ -272,9 +217,8 @@ const COURSES = {
       "S5": [
         {
           "day": "Wednesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
+          "time_start": "08:00",
+          "duration": 2,
           "section": "S5 K",
           "type": "Lecture",
           "lecturer": "I-suhaimiabd",
@@ -282,13 +226,12 @@ const COURSES = {
         },
         {
           "day": "Thursday",
-          "time_start": "11:00 - 12:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 1,
+          "time_start": "10:00",
+          "duration": 2,
           "section": "S5 A",
           "type": "Lab/Amali",
           "lecturer": "I-suhaimiabd",
-          "venue": "I-ARUBA-A"
+          "venue": "Unknown"
         }
       ]
     },
@@ -300,9 +243,8 @@ const COURSES = {
       "S1": [
         {
           "day": "Monday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
+          "time_start": "08:00",
+          "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
           "lecturer": "I-nurafiqah",
@@ -310,8 +252,7 @@ const COURSES = {
         },
         {
           "day": "Wednesday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
+          "time_start": "10:00",
           "duration": 2,
           "section": "S1 A",
           "type": "Lab/Amali",
@@ -325,99 +266,83 @@ const COURSES = {
   "BIC21003": {
     "name": "ANALISA DAN REKA BENTUK SISTEM",
     "sections": {
-      "S1": [
-        {
-          "day": "Wednesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "02:00 - 03:00",
-          "duration": 6,
-          "section": "S3 K",
-          "type": "Lecture",
-          "lecturer": "I-hanani",
-          "venue": "I-BT4"
-        },
-        {
-          "day": "Thursday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "02:00 - 03:00",
-          "duration": 6,
-          "section": "S1 A",
-          "type": "Lab/Amali",
-          "lecturer": "I-faradila",
-          "venue": "I-MFD-ARA"
-        }
-      ],
       "S3": [
         {
-          "day": "Wednesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "02:00 - 03:00",
-          "duration": 6,
-          "section": "S3 K",
-          "type": "Lecture",
+          "day": "Tuesday",
+          "time_start": "10:00",
+          "duration": 2,
+          "section": "S3 A",
+          "type": "Lab/Amali",
           "lecturer": "I-hanani",
-          "venue": "I-BT4"
-        }
-      ],
-      "S5": [
-        {
-          "day": "Wednesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "02:00 - 03:00",
-          "duration": 6,
-          "section": "S3 K",
-          "type": "Lecture",
-          "lecturer": "I-hanani",
-          "venue": "I-BT4"
+          "venue": "Unknown"
         },
         {
-          "day": "Thursday",
-          "time_start": "02:00 - 03:00",
-          "time_end": "05:00 - 06:00",
-          "duration": 3,
-          "section": "S5 A",
-          "type": "Lab/Amali",
-          "lecturer": "I-yusliza",
-          "venue": "I-MKP-ARA"
+          "day": "Wednesday",
+          "time_start": "08:00",
+          "duration": 2,
+          "section": "S3 K",
+          "type": "Lecture",
+          "lecturer": "I-hanani",
+          "venue": "I-BT4"
         }
       ],
       "S7": [
         {
           "day": "Wednesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "02:00 - 03:00",
-          "duration": 6,
-          "section": "S3 K",
+          "time_start": "10:00",
+          "duration": 2,
+          "section": "S7 K",
           "type": "Lecture",
-          "lecturer": "I-hanani",
-          "venue": "I-BT4"
+          "lecturer": "I-hanifah",
+          "venue": "Unknown"
         },
         {
           "day": "Thursday",
-          "time_start": "05:00 - 06:00",
-          "time_end": "08:00 - 09:00 (eve)",
-          "duration": 3,
+          "time_start": "02:00",
+          "duration": 2,
           "section": "S7 A",
           "type": "Lab/Amali",
           "lecturer": "I-hanifah",
-          "venue": "I-MGA-ARA"
+          "venue": "Unknown"
+        }
+      ],
+      "S1": [
+        {
+          "day": "Thursday",
+          "time_start": "08:00",
+          "duration": 2,
+          "section": "S1 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-faradila",
+          "venue": "Unknown"
+        }
+      ],
+      "S2": [
+        {
+          "day": "Thursday",
+          "time_start": "10:00",
+          "duration": 2,
+          "section": "S2 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-faradila",
+          "venue": "Unknown"
+        }
+      ],
+      "S5": [
+        {
+          "day": "Thursday",
+          "time_start": "12:00",
+          "duration": 2,
+          "section": "S5 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-yusliza",
+          "venue": "Unknown"
         }
       ],
       "S8": [
         {
-          "day": "Wednesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "02:00 - 03:00",
-          "duration": 6,
-          "section": "S3 K",
-          "type": "Lecture",
-          "lecturer": "I-hanani",
-          "venue": "I-BT4"
-        },
-        {
           "day": "Thursday",
-          "time_start": "08:00 - 09:00 (eve)",
-          "time_end": "10:00 - 11:00 (eve)",
+          "time_start": "04:00",
           "duration": 2,
           "section": "S8 A",
           "type": "Lab/Amali",
@@ -439,8 +364,7 @@ const COURSES = {
       "S7": [
         {
           "day": "Monday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "10:00 - 11:00",
+          "time_start": "08:00",
           "duration": 2,
           "section": "S7 K",
           "type": "Lecture",
@@ -449,8 +373,7 @@ const COURSES = {
         },
         {
           "day": "Tuesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "10:00 - 11:00",
+          "time_start": "08:00",
           "duration": 2,
           "section": "S7 A",
           "type": "Lab/Amali",
@@ -464,160 +387,104 @@ const COURSES = {
   "BIC21303": {
     "name": "RANGKAIAN KOMPUTER",
     "sections": {
-      "S1": [
+      "S7": [
         {
           "day": "Monday",
-          "time_start": "04:00 - 05:00",
-          "time_end": "07:00 - 08:00",
-          "duration": 3,
-          "section": "S3 K",
+          "time_start": "10:00",
+          "duration": 2,
+          "section": "S7 K",
           "type": "Lecture",
-          "lecturer": "I-nasar",
-          "venue": "I-PERP-BT9-"
+          "lecturer": "I-shamsulk",
+          "venue": "Unknown"
         },
         {
-          "day": "Wednesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "01:00 - 02:00",
-          "duration": 5,
-          "section": "S5 K",
-          "type": "Lecture",
-          "lecturer": "I-zana",
-          "venue": "I-B8-T1-GS"
-        },
-        {
-          "day": "Thursday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "01:00 - 02:00",
-          "duration": 5,
-          "section": "S1 A",
+          "day": "Friday",
+          "time_start": "10:00",
+          "duration": 2,
+          "section": "S7 A",
           "type": "Lab/Amali",
-          "lecturer": "I-rahmi",
-          "venue": "I-CISCO-AR"
-        }
-      ],
-      "S3": [
-        {
-          "day": "Monday",
-          "time_start": "04:00 - 05:00",
-          "time_end": "07:00 - 08:00",
-          "duration": 3,
-          "section": "S3 K",
-          "type": "Lecture",
-          "lecturer": "I-nasar",
-          "venue": "I-PERP-BT9-"
-        },
-        {
-          "day": "Wednesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "01:00 - 02:00",
-          "duration": 5,
-          "section": "S5 K",
-          "type": "Lecture",
-          "lecturer": "I-zana",
-          "venue": "I-B8-T1-GS"
-        },
-        {
-          "day": "Thursday",
-          "time_start": "07:00 - 08:00",
-          "time_end": "10:00 - 11:00 (eve)",
-          "duration": 3,
-          "section": "S3 A",
-          "type": "Lab/Amali",
-          "lecturer": "I-nasar",
-          "venue": "I-CISCO-AR"
-        }
-      ],
-      "S4": [
-        {
-          "day": "Monday",
-          "time_start": "04:00 - 05:00",
-          "time_end": "07:00 - 08:00",
-          "duration": 3,
-          "section": "S3 K",
-          "type": "Lecture",
-          "lecturer": "I-nasar",
-          "venue": "I-PERP-BT9-"
-        },
-        {
-          "day": "Wednesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "01:00 - 02:00",
-          "duration": 5,
-          "section": "S5 K",
-          "type": "Lecture",
-          "lecturer": "I-zana",
-          "venue": "I-B8-T1-GS"
-        },
-        {
-          "day": "Tuesday",
-          "time_start": "07:00 - 08:00",
-          "time_end": "10:00 - 11:00 (eve)",
-          "duration": 3,
-          "section": "S4 A",
-          "type": "Lab/Amali",
-          "lecturer": "I-nasar",
+          "lecturer": "I-shamsulk",
           "venue": "I-CISCO-ARAS 2"
         }
       ],
       "S5": [
         {
           "day": "Monday",
-          "time_start": "04:00 - 05:00",
-          "time_end": "07:00 - 08:00",
-          "duration": 3,
-          "section": "S3 K",
-          "type": "Lecture",
-          "lecturer": "I-nasar",
-          "venue": "I-PERP-BT9-"
+          "time_start": "12:00",
+          "duration": 2,
+          "section": "S5 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-zana",
+          "venue": "Unknown"
         },
         {
           "day": "Wednesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "01:00 - 02:00",
-          "duration": 5,
+          "time_start": "08:00",
+          "duration": 2,
           "section": "S5 K",
           "type": "Lecture",
           "lecturer": "I-zana",
           "venue": "I-B8-T1-GS"
-        },
+        }
+      ],
+      "S3": [
         {
           "day": "Monday",
-          "time_start": "01:00 - 02:00",
-          "time_end": "04:00 - 05:00",
-          "duration": 3,
-          "section": "S5 A",
+          "time_start": "02:00",
+          "duration": 2,
+          "section": "S3 K",
+          "type": "Lecture",
+          "lecturer": "I-nasar",
+          "venue": "Unknown"
+        },
+        {
+          "day": "Thursday",
+          "time_start": "04:00",
+          "duration": 2,
+          "section": "S3 A",
           "type": "Lab/Amali",
-          "lecturer": "I-zana",
-          "venue": "I-CISCO-ARA"
+          "lecturer": "I-nasar",
+          "venue": "Unknown"
+        }
+      ],
+      "S4": [
+        {
+          "day": "Tuesday",
+          "time_start": "04:00",
+          "duration": 2,
+          "section": "S4 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-nasar",
+          "venue": "I-CISCO-ARAS 2"
+        }
+      ],
+      "S1": [
+        {
+          "day": "Thursday",
+          "time_start": "08:00",
+          "duration": 2,
+          "section": "S1 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-rahmi",
+          "venue": "Unknown"
+        }
+      ],
+      "S2": [
+        {
+          "day": "Thursday",
+          "time_start": "10:00",
+          "duration": 2,
+          "section": "S2 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-rahmi",
+          "venue": "I-CISCO-ARAS 2"
         }
       ],
       "S8": [
         {
-          "day": "Monday",
-          "time_start": "04:00 - 05:00",
-          "time_end": "07:00 - 08:00",
-          "duration": 3,
-          "section": "S3 K",
-          "type": "Lecture",
-          "lecturer": "I-nasar",
-          "venue": "I-PERP-BT9-"
-        },
-        {
-          "day": "Wednesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "01:00 - 02:00",
-          "duration": 5,
-          "section": "S5 K",
-          "type": "Lecture",
-          "lecturer": "I-zana",
-          "venue": "I-B8-T1-GS"
-        },
-        {
           "day": "Friday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "01:00 - 02:00",
-          "duration": 5,
+          "time_start": "08:00",
+          "duration": 2,
           "section": "S8 A",
           "type": "Lab/Amali",
           "lecturer": "I-shamsulk",
@@ -630,51 +497,81 @@ const COURSES = {
   "BIC21404": {
     "name": "PANGKALAN DATA",
     "sections": {
-      "S1": [
+      "S3": [
         {
           "day": "Monday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "01:00 - 02:00",
-          "duration": 5,
+          "time_start": "08:00",
+          "duration": 2,
           "section": "S3 K",
           "type": "Lecture",
           "lecturer": "I-rabatul",
           "venue": "I-PERP-BT10-GS"
         },
         {
+          "day": "Friday",
+          "time_start": "10:00",
+          "duration": 2,
+          "section": "S3 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-rabatul",
+          "venue": "Unknown"
+        }
+      ],
+      "S5": [
+        {
           "day": "Monday",
-          "time_start": "03:00 - 04:00",
-          "time_end": "07:00 - 08:00",
-          "duration": 4,
+          "time_start": "02:00",
+          "duration": 2,
           "section": "S5 K",
           "type": "Lecture",
           "lecturer": "I-xhtay",
           "venue": "I-PERP-BT5-GS"
         },
         {
+          "day": "Wednesday",
+          "time_start": "12:00",
+          "duration": 2,
+          "section": "S5 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-xhtay",
+          "venue": "I-MSK-ARAS 3"
+        }
+      ],
+      "S9": [
+        {
           "day": "Tuesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "01:00 - 02:00",
-          "duration": 5,
+          "time_start": "08:00",
+          "duration": 2,
           "section": "S9 K",
           "type": "Lecture",
           "lecturer": "I-liyap",
           "venue": "I-PERP-BT6-GS"
-        },
+        }
+      ],
+      "S7": [
         {
           "day": "Tuesday",
-          "time_start": "03:00 - 04:00",
-          "time_end": "07:00 - 08:00",
-          "duration": 4,
+          "time_start": "02:00",
+          "duration": 2,
           "section": "S7 K",
           "type": "Lecture",
           "lecturer": "I-rsyazwani",
           "venue": "I-PERP-BT9-GS"
         },
         {
+          "day": "Thursday",
+          "time_start": "08:00",
+          "duration": 2,
+          "section": "S7 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-rsyazwani",
+          "venue": "I-MRM-ARAS 0"
+        }
+      ],
+      "S1": [
+        {
           "day": "Wednesday",
-          "time_start": "03:00 - 04:00",
-          "time_end": "05:00 - 06:00",
+          "time_start": "02:00",
           "duration": 2,
           "section": "S1 A",
           "type": "Lab/Amali",
@@ -684,356 +581,35 @@ const COURSES = {
       ],
       "S2": [
         {
-          "day": "Monday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "01:00 - 02:00",
-          "duration": 5,
-          "section": "S3 K",
-          "type": "Lecture",
-          "lecturer": "I-rabatul",
-          "venue": "I-PERP-BT10-GS"
-        },
-        {
-          "day": "Monday",
-          "time_start": "03:00 - 04:00",
-          "time_end": "07:00 - 08:00",
-          "duration": 4,
-          "section": "S5 K",
-          "type": "Lecture",
-          "lecturer": "I-xhtay",
-          "venue": "I-PERP-BT5-GS"
-        },
-        {
-          "day": "Tuesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "01:00 - 02:00",
-          "duration": 5,
-          "section": "S9 K",
-          "type": "Lecture",
-          "lecturer": "I-liyap",
-          "venue": "I-PERP-BT6-GS"
-        },
-        {
-          "day": "Tuesday",
-          "time_start": "03:00 - 04:00",
-          "time_end": "07:00 - 08:00",
-          "duration": 4,
-          "section": "S7 K",
-          "type": "Lecture",
-          "lecturer": "I-rsyazwani",
-          "venue": "I-PERP-BT9-GS"
-        },
-        {
           "day": "Wednesday",
-          "time_start": "05:00 - 06:00",
-          "time_end": "09:00 - 10:00 (eve)",
-          "duration": 4,
+          "time_start": "04:00",
+          "duration": 2,
           "section": "S2 A",
           "type": "Lab/Amali",
           "lecturer": "I-zana",
-          "venue": "I-ISYS-ARAS"
-        }
-      ],
-      "S3": [
-        {
-          "day": "Monday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "01:00 - 02:00",
-          "duration": 5,
-          "section": "S3 K",
-          "type": "Lecture",
-          "lecturer": "I-rabatul",
-          "venue": "I-PERP-BT10-GS"
-        },
-        {
-          "day": "Monday",
-          "time_start": "03:00 - 04:00",
-          "time_end": "07:00 - 08:00",
-          "duration": 4,
-          "section": "S5 K",
-          "type": "Lecture",
-          "lecturer": "I-xhtay",
-          "venue": "I-PERP-BT5-GS"
-        },
-        {
-          "day": "Tuesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "01:00 - 02:00",
-          "duration": 5,
-          "section": "S9 K",
-          "type": "Lecture",
-          "lecturer": "I-liyap",
-          "venue": "I-PERP-BT6-GS"
-        },
-        {
-          "day": "Tuesday",
-          "time_start": "03:00 - 04:00",
-          "time_end": "07:00 - 08:00",
-          "duration": 4,
-          "section": "S7 K",
-          "type": "Lecture",
-          "lecturer": "I-rsyazwani",
-          "venue": "I-PERP-BT9-GS"
-        },
-        {
-          "day": "Friday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "01:00 - 02:00",
-          "duration": 3,
-          "section": "S3 A",
-          "type": "Lab/Amali",
-          "lecturer": "I-rabatul",
-          "venue": "I-MKP-ARA"
-        }
-      ],
-      "S4": [
-        {
-          "day": "Monday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "01:00 - 02:00",
-          "duration": 5,
-          "section": "S3 K",
-          "type": "Lecture",
-          "lecturer": "I-rabatul",
-          "venue": "I-PERP-BT10-GS"
-        },
-        {
-          "day": "Monday",
-          "time_start": "03:00 - 04:00",
-          "time_end": "07:00 - 08:00",
-          "duration": 4,
-          "section": "S5 K",
-          "type": "Lecture",
-          "lecturer": "I-xhtay",
-          "venue": "I-PERP-BT5-GS"
-        },
-        {
-          "day": "Tuesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "01:00 - 02:00",
-          "duration": 5,
-          "section": "S9 K",
-          "type": "Lecture",
-          "lecturer": "I-liyap",
-          "venue": "I-PERP-BT6-GS"
-        },
-        {
-          "day": "Tuesday",
-          "time_start": "03:00 - 04:00",
-          "time_end": "07:00 - 08:00",
-          "duration": 4,
-          "section": "S7 K",
-          "type": "Lecture",
-          "lecturer": "I-rsyazwani",
-          "venue": "I-PERP-BT9-GS"
-        },
-        {
-          "day": "Friday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "10:00 - 11:00",
-          "duration": 2,
-          "section": "S4 A",
-          "type": "Lab/Amali",
-          "lecturer": "I-rabatul",
-          "venue": "I-MKP-ARAS 1"
-        }
-      ],
-      "S5": [
-        {
-          "day": "Monday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "01:00 - 02:00",
-          "duration": 5,
-          "section": "S3 K",
-          "type": "Lecture",
-          "lecturer": "I-rabatul",
-          "venue": "I-PERP-BT10-GS"
-        },
-        {
-          "day": "Monday",
-          "time_start": "03:00 - 04:00",
-          "time_end": "07:00 - 08:00",
-          "duration": 4,
-          "section": "S5 K",
-          "type": "Lecture",
-          "lecturer": "I-xhtay",
-          "venue": "I-PERP-BT5-GS"
-        },
-        {
-          "day": "Tuesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "01:00 - 02:00",
-          "duration": 5,
-          "section": "S9 K",
-          "type": "Lecture",
-          "lecturer": "I-liyap",
-          "venue": "I-PERP-BT6-GS"
-        },
-        {
-          "day": "Tuesday",
-          "time_start": "03:00 - 04:00",
-          "time_end": "07:00 - 08:00",
-          "duration": 4,
-          "section": "S7 K",
-          "type": "Lecture",
-          "lecturer": "I-rsyazwani",
-          "venue": "I-PERP-BT9-GS"
-        },
-        {
-          "day": "Wednesday",
-          "time_start": "01:00 - 02:00",
-          "time_end": "03:00 - 04:00",
-          "duration": 2,
-          "section": "S5 A",
-          "type": "Lab/Amali",
-          "lecturer": "I-xhtay",
-          "venue": "I-MSK-ARAS 3"
-        }
-      ],
-      "S7": [
-        {
-          "day": "Monday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "01:00 - 02:00",
-          "duration": 5,
-          "section": "S3 K",
-          "type": "Lecture",
-          "lecturer": "I-rabatul",
-          "venue": "I-PERP-BT10-GS"
-        },
-        {
-          "day": "Monday",
-          "time_start": "03:00 - 04:00",
-          "time_end": "07:00 - 08:00",
-          "duration": 4,
-          "section": "S5 K",
-          "type": "Lecture",
-          "lecturer": "I-xhtay",
-          "venue": "I-PERP-BT5-GS"
-        },
-        {
-          "day": "Tuesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "01:00 - 02:00",
-          "duration": 5,
-          "section": "S9 K",
-          "type": "Lecture",
-          "lecturer": "I-liyap",
-          "venue": "I-PERP-BT6-GS"
-        },
-        {
-          "day": "Tuesday",
-          "time_start": "03:00 - 04:00",
-          "time_end": "07:00 - 08:00",
-          "duration": 4,
-          "section": "S7 K",
-          "type": "Lecture",
-          "lecturer": "I-rsyazwani",
-          "venue": "I-PERP-BT9-GS"
-        },
-        {
-          "day": "Thursday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "10:00 - 11:00",
-          "duration": 2,
-          "section": "S7 A",
-          "type": "Lab/Amali",
-          "lecturer": "I-rsyazwani",
-          "venue": "I-MRM-ARAS 0"
+          "venue": "Unknown"
         }
       ],
       "S8": [
         {
-          "day": "Monday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "01:00 - 02:00",
-          "duration": 5,
-          "section": "S3 K",
-          "type": "Lecture",
-          "lecturer": "I-rabatul",
-          "venue": "I-PERP-BT10-GS"
-        },
-        {
-          "day": "Monday",
-          "time_start": "03:00 - 04:00",
-          "time_end": "07:00 - 08:00",
-          "duration": 4,
-          "section": "S5 K",
-          "type": "Lecture",
-          "lecturer": "I-xhtay",
-          "venue": "I-PERP-BT5-GS"
-        },
-        {
-          "day": "Tuesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "01:00 - 02:00",
-          "duration": 5,
-          "section": "S9 K",
-          "type": "Lecture",
-          "lecturer": "I-liyap",
-          "venue": "I-PERP-BT6-GS"
-        },
-        {
-          "day": "Tuesday",
-          "time_start": "03:00 - 04:00",
-          "time_end": "07:00 - 08:00",
-          "duration": 4,
-          "section": "S7 K",
-          "type": "Lecture",
-          "lecturer": "I-rsyazwani",
-          "venue": "I-PERP-BT9-GS"
-        },
-        {
           "day": "Thursday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "01:00 - 02:00",
-          "duration": 3,
+          "time_start": "10:00",
+          "duration": 2,
           "section": "S8 A",
           "type": "Lab/Amali",
           "lecturer": "I-rsyazwani",
           "venue": "I-MRM-ARAS 0"
         }
       ],
-      "S9": [
+      "S4": [
         {
-          "day": "Monday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "01:00 - 02:00",
-          "duration": 5,
-          "section": "S3 K",
-          "type": "Lecture",
+          "day": "Friday",
+          "time_start": "08:00",
+          "duration": 2,
+          "section": "S4 A",
+          "type": "Lab/Amali",
           "lecturer": "I-rabatul",
-          "venue": "I-PERP-BT10-GS"
-        },
-        {
-          "day": "Monday",
-          "time_start": "03:00 - 04:00",
-          "time_end": "07:00 - 08:00",
-          "duration": 4,
-          "section": "S5 K",
-          "type": "Lecture",
-          "lecturer": "I-xhtay",
-          "venue": "I-PERP-BT5-GS"
-        },
-        {
-          "day": "Tuesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "01:00 - 02:00",
-          "duration": 5,
-          "section": "S9 K",
-          "type": "Lecture",
-          "lecturer": "I-liyap",
-          "venue": "I-PERP-BT6-GS"
-        },
-        {
-          "day": "Tuesday",
-          "time_start": "03:00 - 04:00",
-          "time_end": "07:00 - 08:00",
-          "duration": 4,
-          "section": "S7 K",
-          "type": "Lecture",
-          "lecturer": "I-rsyazwani",
-          "venue": "I-PERP-BT9-GS"
+          "venue": "I-MKP-ARAS 1"
         }
       ]
     },
@@ -1050,165 +626,41 @@ const COURSES = {
       "S2": [
         {
           "day": "Monday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 4,
+          "time_start": "08:00",
+          "duration": 2,
           "section": "S2 K",
           "type": "Lecture",
           "lecturer": "I-ezak",
           "venue": "I-B8-T2-GS"
-        },
-        {
-          "day": "Thursday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 4,
-          "section": "S3 K",
-          "type": "Lecture",
-          "lecturer": "I-ysuhaila",
-          "venue": "I-PERP-BT1"
-        },
-        {
-          "day": "Thursday",
-          "time_start": "04:00 - 05:00",
-          "time_end": "06:00 - 07:00",
-          "duration": 2,
-          "section": "S8 K",
-          "type": "Lecture",
-          "lecturer": "I-ezak",
-          "venue": "I-PERP-BT8-GS"
-        },
-        {
-          "day": "Friday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 4,
-          "section": "S7 K",
-          "type": "Lecture",
-          "lecturer": "I-farhan",
-          "venue": "I-PERP-BT8-GS"
         }
       ],
       "S3": [
         {
-          "day": "Monday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 4,
-          "section": "S2 K",
-          "type": "Lecture",
-          "lecturer": "I-ezak",
-          "venue": "I-B8-T2-GS"
-        },
-        {
           "day": "Thursday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 4,
+          "time_start": "08:00",
+          "duration": 2,
           "section": "S3 K",
           "type": "Lecture",
           "lecturer": "I-ysuhaila",
-          "venue": "I-PERP-BT1"
-        },
+          "venue": "Unknown"
+        }
+      ],
+      "S8": [
         {
           "day": "Thursday",
-          "time_start": "04:00 - 05:00",
-          "time_end": "06:00 - 07:00",
+          "time_start": "04:00",
           "duration": 2,
           "section": "S8 K",
           "type": "Lecture",
           "lecturer": "I-ezak",
-          "venue": "I-PERP-BT8-GS"
-        },
-        {
-          "day": "Friday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 4,
-          "section": "S7 K",
-          "type": "Lecture",
-          "lecturer": "I-farhan",
           "venue": "I-PERP-BT8-GS"
         }
       ],
       "S7": [
         {
-          "day": "Monday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 4,
-          "section": "S2 K",
-          "type": "Lecture",
-          "lecturer": "I-ezak",
-          "venue": "I-B8-T2-GS"
-        },
-        {
-          "day": "Thursday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 4,
-          "section": "S3 K",
-          "type": "Lecture",
-          "lecturer": "I-ysuhaila",
-          "venue": "I-PERP-BT1"
-        },
-        {
-          "day": "Thursday",
-          "time_start": "04:00 - 05:00",
-          "time_end": "06:00 - 07:00",
-          "duration": 2,
-          "section": "S8 K",
-          "type": "Lecture",
-          "lecturer": "I-ezak",
-          "venue": "I-PERP-BT8-GS"
-        },
-        {
           "day": "Friday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 4,
-          "section": "S7 K",
-          "type": "Lecture",
-          "lecturer": "I-farhan",
-          "venue": "I-PERP-BT8-GS"
-        }
-      ],
-      "S8": [
-        {
-          "day": "Monday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 4,
-          "section": "S2 K",
-          "type": "Lecture",
-          "lecturer": "I-ezak",
-          "venue": "I-B8-T2-GS"
-        },
-        {
-          "day": "Thursday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 4,
-          "section": "S3 K",
-          "type": "Lecture",
-          "lecturer": "I-ysuhaila",
-          "venue": "I-PERP-BT1"
-        },
-        {
-          "day": "Thursday",
-          "time_start": "04:00 - 05:00",
-          "time_end": "06:00 - 07:00",
+          "time_start": "08:00",
           "duration": 2,
-          "section": "S8 K",
-          "type": "Lecture",
-          "lecturer": "I-ezak",
-          "venue": "I-PERP-BT8-GS"
-        },
-        {
-          "day": "Friday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 4,
           "section": "S7 K",
           "type": "Lecture",
           "lecturer": "I-farhan",
@@ -1224,40 +676,18 @@ const COURSES = {
       "S3": [
         {
           "day": "Wednesday",
-          "time_start": "03:00 - 04:00",
-          "time_end": "06:00 - 07:00",
-          "duration": 3,
+          "time_start": "04:00",
+          "duration": 2,
           "section": "S3 K",
           "type": "Lecture",
           "lecturer": "I-yusliza",
-          "venue": "I-PERP-BT1-"
-        },
-        {
-          "day": "Thursday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 2,
-          "section": "S7 K",
-          "type": "Lecture",
-          "lecturer": "I-halina",
-          "venue": "I-BT4"
+          "venue": "Unknown"
         }
       ],
       "S7": [
         {
-          "day": "Wednesday",
-          "time_start": "03:00 - 04:00",
-          "time_end": "06:00 - 07:00",
-          "duration": 3,
-          "section": "S3 K",
-          "type": "Lecture",
-          "lecturer": "I-yusliza",
-          "venue": "I-PERP-BT1-"
-        },
-        {
           "day": "Thursday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
+          "time_start": "10:00",
           "duration": 2,
           "section": "S7 K",
           "type": "Lecture",
@@ -1284,9 +714,8 @@ const COURSES = {
       "S7": [
         {
           "day": "Tuesday",
-          "time_start": "02:00 - 03:00",
-          "time_end": "05:00 - 06:00",
-          "duration": 3,
+          "time_start": "04:00",
+          "duration": 2,
           "section": "S7 K",
           "type": "Lecture",
           "lecturer": "I-deden",
@@ -1301,24 +730,22 @@ const COURSES = {
     "sections": {
       "S3": [
         {
+          "day": "Wednesday",
+          "time_start": "02:00",
+          "duration": 2,
+          "section": "S3 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-norhanim",
+          "venue": "Unknown"
+        },
+        {
           "day": "Thursday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
+          "time_start": "10:00",
           "duration": 2,
           "section": "S3 K",
           "type": "Lecture",
           "lecturer": "I-norhanim",
           "venue": "I-BT2"
-        },
-        {
-          "day": "Wednesday",
-          "time_start": "01:00 - 02:00",
-          "time_end": "04:00 - 05:00",
-          "duration": 3,
-          "section": "S3 A",
-          "type": "Lab/Amali",
-          "lecturer": "I-norhanim",
-          "venue": "I-MP-ARAS 1"
         }
       ]
     },
@@ -1335,41 +762,28 @@ const COURSES = {
       "S3": [
         {
           "day": "Tuesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
+          "time_start": "08:00",
+          "duration": 2,
           "section": "S3 K",
           "type": "Lecture",
           "lecturer": "I-norhanim",
-          "venue": "I-AUDITORIU"
+          "venue": "Unknown"
         },
         {
           "day": "Wednesday",
-          "time_start": "11:00 - 12:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 1,
+          "time_start": "10:00",
+          "duration": 2,
           "section": "S3 A",
           "type": "Lab/Amali",
           "lecturer": "I-norhanim",
-          "venue": "I-MPPER-ARA"
+          "venue": "Unknown"
         }
       ],
       "S4": [
         {
-          "day": "Tuesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
-          "section": "S3 K",
-          "type": "Lecture",
-          "lecturer": "I-norhanim",
-          "venue": "I-AUDITORIU"
-        },
-        {
           "day": "Wednesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
+          "time_start": "08:00",
+          "duration": 2,
           "section": "S4 A",
           "type": "Lab/Amali",
           "lecturer": "I-nrliyana",
@@ -1384,41 +798,28 @@ const COURSES = {
     "sections": {
       "S3": [
         {
-          "day": "Thursday",
-          "time_start": "03:00 - 04:00",
-          "time_end": "06:00 - 07:00",
-          "duration": 3,
-          "section": "S3 K",
-          "type": "Lecture",
-          "lecturer": "I-samad",
-          "venue": "I-AUDITORI"
-        },
-        {
           "day": "Monday",
-          "time_start": "11:00 - 12:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 1,
+          "time_start": "11:00",
+          "duration": 2,
           "section": "S3 A",
           "type": "Lab/Amali",
           "lecturer": "I-samad",
-          "venue": "I-MSD-ARAS"
+          "venue": "Unknown"
+        },
+        {
+          "day": "Thursday",
+          "time_start": "04:00",
+          "duration": 2,
+          "section": "S3 K",
+          "type": "Lecture",
+          "lecturer": "I-samad",
+          "venue": "Unknown"
         }
       ],
       "S4": [
         {
-          "day": "Thursday",
-          "time_start": "03:00 - 04:00",
-          "time_end": "06:00 - 07:00",
-          "duration": 3,
-          "section": "S3 K",
-          "type": "Lecture",
-          "lecturer": "I-samad",
-          "venue": "I-AUDITORI"
-        },
-        {
           "day": "Monday",
-          "time_start": "01:00 - 02:00",
-          "time_end": "03:00 - 04:00",
+          "time_start": "02:00",
           "duration": 2,
           "section": "S4 A",
           "type": "Lab/Amali",
@@ -1435,9 +836,8 @@ const COURSES = {
       "S3": [
         {
           "day": "Tuesday",
-          "time_start": "12:00 - 01:00",
-          "time_end": "05:00 - 06:00",
-          "duration": 5,
+          "time_start": "02:00",
+          "duration": 2,
           "section": "S3 K",
           "type": "Lecture",
           "lecturer": "I-zanes",
@@ -1445,30 +845,18 @@ const COURSES = {
         },
         {
           "day": "Thursday",
-          "time_start": "12:00 - 01:00",
-          "time_end": "03:00 - 04:00",
-          "duration": 3,
+          "time_start": "02:00",
+          "duration": 2,
           "section": "S3 A",
           "type": "Lab/Amali",
           "lecturer": "I-zanes",
-          "venue": "I-MSK-ARA"
+          "venue": "Unknown"
         }
       ],
       "S4": [
         {
-          "day": "Tuesday",
-          "time_start": "12:00 - 01:00",
-          "time_end": "05:00 - 06:00",
-          "duration": 5,
-          "section": "S3 K",
-          "type": "Lecture",
-          "lecturer": "I-zanes",
-          "venue": "I-FSKTM-BS1"
-        },
-        {
           "day": "Thursday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
+          "time_start": "10:00",
           "duration": 2,
           "section": "S4 A",
           "type": "Lab/Amali",
@@ -1485,41 +873,28 @@ const COURSES = {
       "S3": [
         {
           "day": "Tuesday",
-          "time_start": "11:00 - 12:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 1,
+          "time_start": "10:00",
+          "duration": 2,
           "section": "S3 K",
           "type": "Lecture",
           "lecturer": "I-noraini",
-          "venue": "I-AUDITORIU"
+          "venue": "Unknown"
         },
         {
           "day": "Friday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
+          "time_start": "08:00",
+          "duration": 2,
           "section": "S3 A",
           "type": "Lab/Amali",
           "lecturer": "I-noraini",
-          "venue": "I-MPPER-AR"
+          "venue": "Unknown"
         }
       ],
       "S4": [
         {
-          "day": "Tuesday",
-          "time_start": "11:00 - 12:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 1,
-          "section": "S3 K",
-          "type": "Lecture",
-          "lecturer": "I-noraini",
-          "venue": "I-AUDITORIU"
-        },
-        {
           "day": "Friday",
-          "time_start": "11:00 - 12:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 1,
+          "time_start": "10:00",
+          "duration": 2,
           "section": "S4 A",
           "type": "Lab/Amali",
           "lecturer": "I-noraini",
@@ -1539,24 +914,22 @@ const COURSES = {
     "sections": {
       "S3": [
         {
-          "day": "Wednesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
-          "section": "S3 K",
-          "type": "Lecture",
-          "lecturer": "I-ruhaya",
-          "venue": "I-PERP-BT9-"
-        },
-        {
           "day": "Tuesday",
-          "time_start": "03:00 - 04:00",
-          "time_end": "06:00 - 07:00",
-          "duration": 3,
+          "time_start": "04:00",
+          "duration": 2,
           "section": "S3 A",
           "type": "Lab/Amali",
           "lecturer": "I-ruhaya",
-          "venue": "I-ISYS-ARAS"
+          "venue": "Unknown"
+        },
+        {
+          "day": "Wednesday",
+          "time_start": "08:00",
+          "duration": 2,
+          "section": "S3 K",
+          "type": "Lecture",
+          "lecturer": "I-ruhaya",
+          "venue": "Unknown"
         }
       ]
     },
@@ -1568,8 +941,7 @@ const COURSES = {
       "S5": [
         {
           "day": "Monday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
+          "time_start": "10:00",
           "duration": 2,
           "section": "S5 K",
           "type": "Lecture",
@@ -1578,8 +950,7 @@ const COURSES = {
         },
         {
           "day": "Wednesday",
-          "time_start": "02:00 - 03:00",
-          "time_end": "04:00 - 05:00",
+          "time_start": "04:00",
           "duration": 2,
           "section": "S5 A",
           "type": "Lab/Amali",
@@ -1595,24 +966,22 @@ const COURSES = {
     "sections": {
       "S3": [
         {
-          "day": "Thursday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
-          "section": "S3 K",
-          "type": "Lecture",
-          "lecturer": "I-hamdi",
-          "venue": "I-AUDITORIU"
-        },
-        {
           "day": "Tuesday",
-          "time_start": "01:00 - 02:00",
-          "time_end": "04:00 - 05:00",
-          "duration": 3,
+          "time_start": "02:00",
+          "duration": 2,
           "section": "S3 A",
           "type": "Lab/Amali",
           "lecturer": "I-hamdi",
-          "venue": "I-ISYS-ARAS"
+          "venue": "Unknown"
+        },
+        {
+          "day": "Thursday",
+          "time_start": "08:00",
+          "duration": 2,
+          "section": "S3 K",
+          "type": "Lecture",
+          "lecturer": "I-hamdi",
+          "venue": "Unknown"
         }
       ]
     },
@@ -1636,48 +1005,35 @@ const COURSES = {
   "BIK10403": {
     "name": "ANALISIS DAN REKABENTUK SISTEM",
     "sections": {
-      "S1": [
-        {
-          "day": "Thursday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-hanani",
-          "venue": "I-PERP-BT1"
-        },
-        {
-          "day": "Monday",
-          "time_start": "03:00 - 04:00",
-          "time_end": "05:00 - 06:00",
-          "duration": 2,
-          "section": "S1 A",
-          "type": "Lab/Amali",
-          "lecturer": "I-hanani",
-          "venue": "I-MP-ARAS 1"
-        }
-      ],
       "S2": [
         {
-          "day": "Thursday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-hanani",
-          "venue": "I-PERP-BT1"
-        },
-        {
           "day": "Monday",
-          "time_start": "01:00 - 02:00",
-          "time_end": "03:00 - 04:00",
+          "time_start": "02:00",
           "duration": 2,
           "section": "S2 A",
           "type": "Lab/Amali",
           "lecturer": "I-hanani",
           "venue": "I-MP-ARAS 1"
+        }
+      ],
+      "S1": [
+        {
+          "day": "Monday",
+          "time_start": "04:00",
+          "duration": 2,
+          "section": "S1 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-hanani",
+          "venue": "I-MP-ARAS 1"
+        },
+        {
+          "day": "Thursday",
+          "time_start": "08:00",
+          "duration": 2,
+          "section": "S1 K",
+          "type": "Lecture",
+          "lecturer": "I-hanani",
+          "venue": "Unknown"
         }
       ]
     },
@@ -1689,30 +1045,27 @@ const COURSES = {
       "S1": [
         {
           "day": "Tuesday",
-          "time_start": "09:00 - 10:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 3,
+          "time_start": "09:00",
+          "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
           "lecturer": "I-ariffin",
-          "venue": "I-FSKTM-BS1"
+          "venue": "Unknown"
+        },
+        {
+          "day": "Wednesday",
+          "time_start": "11:00",
+          "duration": 2,
+          "section": "S1 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-ariffin",
+          "venue": "I-MKP-ARAS 1"
         }
       ],
       "S2": [
         {
-          "day": "Tuesday",
-          "time_start": "09:00 - 10:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 3,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-ariffin",
-          "venue": "I-FSKTM-BS1"
-        },
-        {
           "day": "Wednesday",
-          "time_start": "12:00 - 01:00",
-          "time_end": "02:00 - 03:00",
+          "time_start": "01:00",
           "duration": 2,
           "section": "S2 A",
           "type": "Lab/Amali",
@@ -1729,13 +1082,12 @@ const COURSES = {
       "S1": [
         {
           "day": "Wednesday",
-          "time_start": "09:00 - 10:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 3,
+          "time_start": "09:00",
+          "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
           "lecturer": "I-nurezayana",
-          "venue": "I-FSKTM-BS1"
+          "venue": "Unknown"
         }
       ]
     },
@@ -1747,68 +1099,64 @@ const COURSES = {
       "S1": [
         {
           "day": "Monday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
+          "time_start": "08:00",
+          "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
           "lecturer": "I-abdullahm",
-          "venue": "I-PERP-BT1-GS"
+          "venue": "Unknown"
         },
         {
           "day": "Wednesday",
-          "time_start": "12:00 - 01:00",
-          "time_end": "02:00 - 03:00",
+          "time_start": "01:00",
           "duration": 2,
           "section": "S1 A",
           "type": "Lab/Amali",
           "lecturer": "I-abdullahm",
           "venue": "I-ARUBA-ARAS 2"
         }
+      ],
+      "S2": [
+        {
+          "day": "Wednesday",
+          "time_start": "11:00",
+          "duration": 2,
+          "section": "S2 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-abdullahm",
+          "venue": "I-ARUBA-ARAS 2"
+        }
       ]
     },
-    "hasMultipleSections": false
+    "hasMultipleSections": true
   },
   "BIK10803": {
     "name": "KEJURUTERAAN KEPERLUAN",
     "sections": {
       "S1": [
         {
-          "day": "Thursday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 2,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-ruhaya",
-          "venue": "I-FSKTM-BS"
-        },
-        {
           "day": "Monday",
-          "time_start": "01:00 - 02:00",
-          "time_end": "03:00 - 04:00",
+          "time_start": "02:00",
           "duration": 2,
           "section": "S1 A",
           "type": "Lab/Amali",
           "lecturer": "I-ruhaya",
           "venue": "I-MKP-ARAS 1"
-        }
-      ],
-      "S2": [
+        },
         {
           "day": "Thursday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
+          "time_start": "10:00",
           "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
           "lecturer": "I-ruhaya",
-          "venue": "I-FSKTM-BS"
-        },
+          "venue": "Unknown"
+        }
+      ],
+      "S2": [
         {
           "day": "Monday",
-          "time_start": "03:00 - 04:00",
-          "time_end": "05:00 - 06:00",
+          "time_start": "04:00",
           "duration": 2,
           "section": "S2 A",
           "type": "Lab/Amali",
@@ -1824,42 +1172,29 @@ const COURSES = {
     "sections": {
       "S1": [
         {
-          "day": "Wednesday",
-          "time_start": "02:00 - 03:00",
-          "time_end": "05:00 - 06:00",
-          "duration": 3,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-halid",
-          "venue": "I-FSKTM-BS1"
-        },
-        {
           "day": "Tuesday",
-          "time_start": "12:00 - 01:00",
-          "time_end": "02:00 - 03:00",
+          "time_start": "02:00",
           "duration": 2,
           "section": "S1 A",
           "type": "Lab/Amali",
           "lecturer": "I-halid",
           "venue": "I-MP-ARAS 1"
+        },
+        {
+          "day": "Wednesday",
+          "time_start": "04:00",
+          "duration": 2,
+          "section": "S1 K",
+          "type": "Lecture",
+          "lecturer": "I-halid",
+          "venue": "Unknown"
         }
       ],
       "S2": [
         {
-          "day": "Wednesday",
-          "time_start": "02:00 - 03:00",
-          "time_end": "05:00 - 06:00",
-          "duration": 3,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-halid",
-          "venue": "I-FSKTM-BS1"
-        },
-        {
           "day": "Tuesday",
-          "time_start": "02:00 - 03:00",
-          "time_end": "05:00 - 06:00",
-          "duration": 3,
+          "time_start": "04:00",
+          "duration": 2,
           "section": "S2 A",
           "type": "Lab/Amali",
           "lecturer": "I-halid",
@@ -1870,28 +1205,26 @@ const COURSES = {
     "hasMultipleSections": true
   },
   "BIK20503": {
-    "name": "Jaminan Kualiti Perisian",
+    "name": "JAMINAN KUALITI PERISIAN",
     "sections": {
       "S1": [
         {
-          "day": "Tuesday",
-          "time_start": "11:00 - 12:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 1,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-ysuhaila",
-          "venue": "I-BT4"
-        },
-        {
           "day": "Monday",
-          "time_start": "12:00 - 01:00",
-          "time_end": "02:00 - 03:00",
+          "time_start": "02:00",
           "duration": 2,
           "section": "S1 A",
           "type": "Lab/Amali",
           "lecturer": "I-ysuhaila",
           "venue": "I-MPPER-ARAS 1"
+        },
+        {
+          "day": "Tuesday",
+          "time_start": "11:00",
+          "duration": 2,
+          "section": "S1 K",
+          "type": "Lecture",
+          "lecturer": "I-ysuhaila",
+          "venue": "I-BT4"
         }
       ]
     },
@@ -1903,8 +1236,7 @@ const COURSES = {
       "S1": [
         {
           "day": "Friday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
+          "time_start": "10:00",
           "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
@@ -1930,24 +1262,22 @@ const COURSES = {
     "sections": {
       "S1": [
         {
+          "day": "Tuesday",
+          "time_start": "11:00",
+          "duration": 2,
+          "section": "S1 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-halid",
+          "venue": "I-MPPER-ARAS 1"
+        },
+        {
           "day": "Thursday",
-          "time_start": "12:00 - 01:00",
-          "time_end": "02:00 - 03:00",
+          "time_start": "02:00",
           "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
           "lecturer": "I-halid",
           "venue": "I-BT1"
-        },
-        {
-          "day": "Tuesday",
-          "time_start": "11:00 - 12:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 1,
-          "section": "S1 A",
-          "type": "Lab/Amali",
-          "lecturer": "I-halid",
-          "venue": "I-MPPER-ARAS 1"
         }
       ]
     },
@@ -1964,18 +1294,16 @@ const COURSES = {
       "S7": [
         {
           "day": "Wednesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
+          "time_start": "08:00",
+          "duration": 2,
           "section": "S7 K",
           "type": "Lecture",
           "lecturer": "I-azizanis",
-          "venue": "I-PERP-BT8-"
+          "venue": "Unknown"
         },
         {
           "day": "Thursday",
-          "time_start": "03:00 - 04:00",
-          "time_end": "05:00 - 06:00",
+          "time_start": "04:00",
           "duration": 2,
           "section": "S7 A",
           "type": "Lab/Amali",
@@ -1985,19 +1313,8 @@ const COURSES = {
       ],
       "S8": [
         {
-          "day": "Wednesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
-          "section": "S7 K",
-          "type": "Lecture",
-          "lecturer": "I-azizanis",
-          "venue": "I-PERP-BT8-"
-        },
-        {
           "day": "Thursday",
-          "time_start": "01:00 - 02:00",
-          "time_end": "03:00 - 04:00",
+          "time_start": "02:00",
           "duration": 2,
           "section": "S8 A",
           "type": "Lab/Amali",
@@ -2013,41 +1330,28 @@ const COURSES = {
     "sections": {
       "S7": [
         {
-          "day": "Thursday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
-          "section": "S7 K",
-          "type": "Lecture",
-          "lecturer": "I-nhaniza",
-          "venue": "I-PERP-BT8"
-        },
-        {
           "day": "Wednesday",
-          "time_start": "01:00 - 02:00",
-          "time_end": "03:00 - 04:00",
+          "time_start": "02:00",
           "duration": 2,
           "section": "S7 A",
           "type": "Lab/Amali",
           "lecturer": "I-ezak",
           "venue": "I-MM-ARAS 0"
+        },
+        {
+          "day": "Thursday",
+          "time_start": "08:00",
+          "duration": 2,
+          "section": "S7 K",
+          "type": "Lecture",
+          "lecturer": "I-nhaniza",
+          "venue": "Unknown"
         }
       ],
       "S8": [
         {
-          "day": "Thursday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
-          "section": "S7 K",
-          "type": "Lecture",
-          "lecturer": "I-nhaniza",
-          "venue": "I-PERP-BT8"
-        },
-        {
           "day": "Wednesday",
-          "time_start": "03:00 - 04:00",
-          "time_end": "05:00 - 06:00",
+          "time_start": "04:00",
           "duration": 2,
           "section": "S8 A",
           "type": "Lab/Amali",
@@ -2064,9 +1368,8 @@ const COURSES = {
       "S7": [
         {
           "day": "Wednesday",
-          "time_start": "09:00 - 10:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 3,
+          "time_start": "09:00",
+          "duration": 2,
           "section": "S7 K",
           "type": "Lecture",
           "lecturer": "I-rahayu",
@@ -2074,17 +1377,27 @@ const COURSES = {
         },
         {
           "day": "Thursday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "01:00 - 02:00",
-          "duration": 3,
+          "time_start": "10:00",
+          "duration": 2,
           "section": "S7 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-rahayu",
+          "venue": "I-MGA-ARAS 0"
+        }
+      ],
+      "S8": [
+        {
+          "day": "Thursday",
+          "time_start": "12:00",
+          "duration": 2,
+          "section": "S8 A",
           "type": "Lab/Amali",
           "lecturer": "I-rahayu",
           "venue": "I-MGA-ARAS 0"
         }
       ]
     },
-    "hasMultipleSections": false
+    "hasMultipleSections": true
   },
   "BIM20603": {
     "name": "GRAFIK KOMPUTER",
@@ -2097,40 +1410,27 @@ const COURSES = {
       "S7": [
         {
           "day": "Tuesday",
-          "time_start": "11:00 - 12:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 1,
+          "time_start": "11:00",
+          "duration": 2,
           "section": "S7 K",
           "type": "Lecture",
           "lecturer": "I-fakri",
-          "venue": "I-PERP-BT6-"
+          "venue": "Unknown"
         },
         {
           "day": "Wednesday",
-          "time_start": "01:00 - 02:00",
-          "time_end": "04:00 - 05:00",
-          "duration": 3,
+          "time_start": "02:00",
+          "duration": 2,
           "section": "S7 A",
           "type": "Lab/Amali",
           "lecturer": "I-fakri",
-          "venue": "I-MRM-ARAS"
+          "venue": "Unknown"
         }
       ],
       "S8": [
         {
-          "day": "Tuesday",
-          "time_start": "11:00 - 12:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 1,
-          "section": "S7 K",
-          "type": "Lecture",
-          "lecturer": "I-fakri",
-          "venue": "I-PERP-BT6-"
-        },
-        {
           "day": "Wednesday",
-          "time_start": "04:00 - 05:00",
-          "time_end": "06:00 - 07:00",
+          "time_start": "04:00",
           "duration": 2,
           "section": "S8 A",
           "type": "Lab/Amali",
@@ -2146,24 +1446,22 @@ const COURSES = {
     "sections": {
       "S7": [
         {
-          "day": "Friday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 2,
-          "section": "S7 K",
-          "type": "Lecture",
-          "lecturer": "I-halina",
-          "venue": "I-BT3"
-        },
-        {
           "day": "Tuesday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
+          "time_start": "10:00",
           "duration": 2,
           "section": "S7 A",
           "type": "Lab/Amali",
           "lecturer": "I-halina",
           "venue": "I-MRM-ARAS 0"
+        },
+        {
+          "day": "Friday",
+          "time_start": "10:00",
+          "duration": 2,
+          "section": "S7 K",
+          "type": "Lecture",
+          "lecturer": "I-halina",
+          "venue": "I-BT3"
         }
       ]
     },
@@ -2192,48 +1490,35 @@ const COURSES = {
   "BIM30803": {
     "name": "REALITI MAYA",
     "sections": {
-      "S7": [
+      "S8": [
+        {
+          "day": "Tuesday",
+          "time_start": "02:00",
+          "duration": 2,
+          "section": "S8 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-samihah",
+          "venue": "Unknown"
+        },
         {
           "day": "Thursday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
+          "time_start": "08:00",
+          "duration": 2,
           "section": "S8 K",
           "type": "Lecture",
           "lecturer": "I-samihah",
-          "venue": "I-PERP-BT9"
-        },
+          "venue": "Unknown"
+        }
+      ],
+      "S7": [
         {
           "day": "Tuesday",
-          "time_start": "04:00 - 05:00",
-          "time_end": "06:00 - 07:00",
+          "time_start": "04:00",
           "duration": 2,
           "section": "S7 A",
           "type": "Lab/Amali",
           "lecturer": "I-samihah",
           "venue": "I-MRM-ARAS 0"
-        }
-      ],
-      "S8": [
-        {
-          "day": "Thursday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
-          "section": "S8 K",
-          "type": "Lecture",
-          "lecturer": "I-samihah",
-          "venue": "I-PERP-BT9"
-        },
-        {
-          "day": "Tuesday",
-          "time_start": "01:00 - 02:00",
-          "time_end": "04:00 - 05:00",
-          "duration": 3,
-          "section": "S8 A",
-          "type": "Lab/Amali",
-          "lecturer": "I-samihah",
-          "venue": "I-MRM-ARAS"
         }
       ]
     },
@@ -2245,13 +1530,21 @@ const COURSES = {
       "S7": [
         {
           "day": "Monday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "10:00 - 11:00",
+          "time_start": "08:00",
           "duration": 2,
           "section": "S7 K",
           "type": "Lecture",
           "lecturer": "I-fakri",
           "venue": "I-BT3"
+        },
+        {
+          "day": "Wednesday",
+          "time_start": "12:00",
+          "duration": 2,
+          "section": "S7 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-fakri",
+          "venue": "I-MRM-ARAS 0"
         }
       ]
     },
@@ -2267,24 +1560,22 @@ const COURSES = {
     "sections": {
       "S7": [
         {
-          "day": "Friday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "10:00 - 11:00",
-          "duration": 2,
-          "section": "S7 K",
-          "type": "Lecture",
-          "lecturer": "I-norasri",
-          "venue": "I-BT2"
-        },
-        {
           "day": "Wednesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "10:00 - 11:00",
+          "time_start": "08:00",
           "duration": 2,
           "section": "S7 A",
           "type": "Lab/Amali",
           "lecturer": "I-norasri",
           "venue": "I-MGA-ARAS 0"
+        },
+        {
+          "day": "Friday",
+          "time_start": "08:00",
+          "duration": 2,
+          "section": "S7 K",
+          "type": "Lecture",
+          "lecturer": "I-norasri",
+          "venue": "I-BT2"
         }
       ]
     },
@@ -2296,19 +1587,17 @@ const COURSES = {
       "S7": [
         {
           "day": "Tuesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
+          "time_start": "08:00",
+          "duration": 2,
           "section": "S7 K",
           "type": "Lecture",
           "lecturer": "I-suriati",
-          "venue": "I-PERP-BT9-"
+          "venue": "Unknown"
         },
         {
           "day": "Wednesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
+          "time_start": "08:00",
+          "duration": 2,
           "section": "S7 A",
           "type": "Lab/Amali",
           "lecturer": "I-suriati",
@@ -2317,20 +1606,9 @@ const COURSES = {
       ],
       "S8": [
         {
-          "day": "Tuesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
-          "section": "S7 K",
-          "type": "Lecture",
-          "lecturer": "I-suriati",
-          "venue": "I-PERP-BT9-"
-        },
-        {
           "day": "Wednesday",
-          "time_start": "11:00 - 12:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 1,
+          "time_start": "10:00",
+          "duration": 2,
           "section": "S8 A",
           "type": "Lab/Amali",
           "lecturer": "I-suriati",
@@ -2346,23 +1624,21 @@ const COURSES = {
       "S7": [
         {
           "day": "Monday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
+          "time_start": "10:00",
           "duration": 2,
           "section": "S7 K",
           "type": "Lecture",
           "lecturer": "I-azizanis",
-          "venue": "I-PERP-BT9-"
+          "venue": "Unknown"
         },
         {
           "day": "Wednesday",
-          "time_start": "03:00 - 04:00",
-          "time_end": "06:00 - 07:00",
-          "duration": 3,
+          "time_start": "04:00",
+          "duration": 2,
           "section": "S7 A",
           "type": "Lab/Amali",
           "lecturer": "I-azizanis",
-          "venue": "I-MGA-ARAS"
+          "venue": "Unknown"
         }
       ]
     },
@@ -2373,24 +1649,22 @@ const COURSES = {
     "sections": {
       "S2": [
         {
+          "day": "Thursday",
+          "time_start": "02:00",
+          "duration": 2,
+          "section": "S2 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-zubaile",
+          "venue": "Unknown"
+        },
+        {
           "day": "Friday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
+          "time_start": "10:00",
           "duration": 2,
           "section": "S2 K",
           "type": "Lecture",
           "lecturer": "I-zubaile",
-          "venue": "I-AUDITORI"
-        },
-        {
-          "day": "Thursday",
-          "time_start": "01:00 - 02:00",
-          "time_end": "04:00 - 05:00",
-          "duration": 3,
-          "section": "S2 A",
-          "type": "Lab/Amali",
-          "lecturer": "I-zubaile",
-          "venue": "I-C12-101-"
+          "venue": "Unknown"
         }
       ]
     },
@@ -2399,164 +1673,77 @@ const COURSES = {
   "BIS20303": {
     "name": "KESELAMATAN WEB",
     "sections": {
-      "S1": [
-        {
-          "day": "Thursday",
-          "time_start": "12:00 - 01:00",
-          "time_end": "04:00 - 05:00",
-          "duration": 4,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-khairulm",
-          "venue": "I-FSKTM-BS"
-        },
-        {
-          "day": "Friday",
-          "time_start": "11:00 - 12:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 1,
-          "section": "S13 K",
-          "type": "Lecture",
-          "lecturer": "I-hairuln",
-          "venue": "I-PERP-BT5"
-        },
-        {
-          "day": "Wednesday",
-          "time_start": "12:00 - 01:00",
-          "time_end": "04:00 - 05:00",
-          "duration": 4,
-          "section": "S1 A",
-          "type": "Lab/Amali",
-          "lecturer": "I-khairulm",
-          "venue": "I-CISCO-ARA"
-        }
-      ],
-      "S13": [
-        {
-          "day": "Thursday",
-          "time_start": "12:00 - 01:00",
-          "time_end": "04:00 - 05:00",
-          "duration": 4,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-khairulm",
-          "venue": "I-FSKTM-BS"
-        },
-        {
-          "day": "Friday",
-          "time_start": "11:00 - 12:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 1,
-          "section": "S13 K",
-          "type": "Lecture",
-          "lecturer": "I-hairuln",
-          "venue": "I-PERP-BT5"
-        },
-        {
-          "day": "Thursday",
-          "time_start": "07:00 - 08:00",
-          "time_end": "10:00 - 11:00 (eve)",
-          "duration": 3,
-          "section": "S13 A",
-          "type": "Lab/Amali",
-          "lecturer": "I-hairuln",
-          "venue": "I-MTW-ARA"
-        }
-      ],
       "S2": [
         {
-          "day": "Thursday",
-          "time_start": "12:00 - 01:00",
-          "time_end": "04:00 - 05:00",
-          "duration": 4,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-khairulm",
-          "venue": "I-FSKTM-BS"
-        },
-        {
-          "day": "Friday",
-          "time_start": "11:00 - 12:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 1,
-          "section": "S13 K",
-          "type": "Lecture",
-          "lecturer": "I-hairuln",
-          "venue": "I-PERP-BT5"
-        },
-        {
           "day": "Tuesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
+          "time_start": "08:00",
+          "duration": 2,
           "section": "S2 A",
           "type": "Lab/Amali",
           "lecturer": "I-khairulm",
-          "venue": "I-MKK-ARAS"
+          "venue": "Unknown"
+        }
+      ],
+      "S9": [
+        {
+          "day": "Tuesday",
+          "time_start": "12:00",
+          "duration": 2,
+          "section": "S9 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-khairulm",
+          "venue": "Unknown"
+        }
+      ],
+      "S1": [
+        {
+          "day": "Wednesday",
+          "time_start": "12:00",
+          "duration": 2,
+          "section": "S1 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-khairulm",
+          "venue": "Unknown"
+        },
+        {
+          "day": "Thursday",
+          "time_start": "12:00",
+          "duration": 2,
+          "section": "S1 K",
+          "type": "Lecture",
+          "lecturer": "I-khairulm",
+          "venue": "Unknown"
         }
       ],
       "S5": [
         {
           "day": "Thursday",
-          "time_start": "12:00 - 01:00",
-          "time_end": "04:00 - 05:00",
-          "duration": 4,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-khairulm",
-          "venue": "I-FSKTM-BS"
-        },
-        {
-          "day": "Friday",
-          "time_start": "11:00 - 12:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 1,
-          "section": "S13 K",
-          "type": "Lecture",
-          "lecturer": "I-hairuln",
-          "venue": "I-PERP-BT5"
-        },
-        {
-          "day": "Thursday",
-          "time_start": "04:00 - 05:00",
-          "time_end": "07:00 - 08:00",
-          "duration": 3,
+          "time_start": "02:00",
+          "duration": 2,
           "section": "S5 A",
           "type": "Lab/Amali",
           "lecturer": "I-hairuln",
-          "venue": "I-MTW-ARA"
+          "venue": "Unknown"
         }
       ],
-      "S9": [
+      "S13": [
         {
           "day": "Thursday",
-          "time_start": "12:00 - 01:00",
-          "time_end": "04:00 - 05:00",
-          "duration": 4,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-khairulm",
-          "venue": "I-FSKTM-BS"
+          "time_start": "04:00",
+          "duration": 2,
+          "section": "S13 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-hairuln",
+          "venue": "Unknown"
         },
         {
           "day": "Friday",
-          "time_start": "11:00 - 12:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 1,
+          "time_start": "10:00",
+          "duration": 2,
           "section": "S13 K",
           "type": "Lecture",
           "lecturer": "I-hairuln",
-          "venue": "I-PERP-BT5"
-        },
-        {
-          "day": "Tuesday",
-          "time_start": "12:00 - 01:00",
-          "time_end": "04:00 - 05:00",
-          "duration": 4,
-          "section": "S9 A",
-          "type": "Lab/Amali",
-          "lecturer": "I-khairulm",
-          "venue": "I-MKK-ARAS"
+          "venue": "Unknown"
         }
       ]
     },
@@ -2568,27 +1755,36 @@ const COURSES = {
       "S1": [
         {
           "day": "Wednesday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
+          "time_start": "10:00",
           "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
           "lecturer": "I-sofianajwa",
-          "venue": "I-PERP-BT1-"
+          "venue": "Unknown"
         },
         {
           "day": "Thursday",
-          "time_start": "03:00 - 04:00",
-          "time_end": "05:00 - 06:00",
+          "time_start": "04:00",
           "duration": 2,
           "section": "S1 A",
           "type": "Lab/Amali",
           "lecturer": "I-sofianajwa",
           "venue": "I-MKK-ARAS 2"
         }
+      ],
+      "S2": [
+        {
+          "day": "Thursday",
+          "time_start": "12:00",
+          "duration": 2,
+          "section": "S2 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-sofianajwa",
+          "venue": "I-ISYS-ARAS 1"
+        }
       ]
     },
-    "hasMultipleSections": false
+    "hasMultipleSections": true
   },
   "BIS20404": {
     "name": "KRIPTOGRAFI",
@@ -2596,9 +1792,8 @@ const COURSES = {
       "S1": [
         {
           "day": "Monday",
-          "time_start": "01:00 - 02:00",
-          "time_end": "06:00 - 07:00",
-          "duration": 5,
+          "time_start": "02:00",
+          "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
           "lecturer": "I-nurziadah",
@@ -2606,31 +1801,19 @@ const COURSES = {
         },
         {
           "day": "Wednesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
+          "time_start": "08:00",
+          "duration": 2,
           "section": "S1 A",
           "type": "Lab/Amali",
           "lecturer": "I-nurziadah",
-          "venue": "I-MFD-ARAS"
+          "venue": "Unknown"
         }
       ],
       "S2": [
         {
-          "day": "Monday",
-          "time_start": "01:00 - 02:00",
-          "time_end": "06:00 - 07:00",
-          "duration": 5,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-nurziadah",
-          "venue": "I-B8-T2-GS"
-        },
-        {
           "day": "Wednesday",
-          "time_start": "11:00 - 12:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 1,
+          "time_start": "10:00",
+          "duration": 2,
           "section": "S2 A",
           "type": "Lab/Amali",
           "lecturer": "I-nurziadah",
@@ -2639,24 +1822,13 @@ const COURSES = {
       ],
       "S9": [
         {
-          "day": "Monday",
-          "time_start": "01:00 - 02:00",
-          "time_end": "06:00 - 07:00",
-          "duration": 5,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-nurziadah",
-          "venue": "I-B8-T2-GS"
-        },
-        {
           "day": "Wednesday",
-          "time_start": "01:00 - 02:00",
-          "time_end": "04:00 - 05:00",
-          "duration": 3,
+          "time_start": "02:00",
+          "duration": 2,
           "section": "S9 A",
           "type": "Lab/Amali",
           "lecturer": "I-nurziadah",
-          "venue": "I-MKK-ARAS"
+          "venue": "Unknown"
         }
       ]
     },
@@ -2668,21 +1840,8 @@ const COURSES = {
       "S1": [
         {
           "day": "Tuesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-hidayahar",
-          "venue": "I-B8-T2-GS"
-        }
-      ],
-      "S9": [
-        {
-          "day": "Tuesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
+          "time_start": "08:00",
+          "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
           "lecturer": "I-hidayahar",
@@ -2690,8 +1849,18 @@ const COURSES = {
         },
         {
           "day": "Wednesday",
-          "time_start": "04:00 - 05:00",
-          "time_end": "06:00 - 07:00",
+          "time_start": "12:00",
+          "duration": 2,
+          "section": "S1 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-hidayahar",
+          "venue": "Unknown"
+        }
+      ],
+      "S9": [
+        {
+          "day": "Wednesday",
+          "time_start": "04:00",
           "duration": 2,
           "section": "S9 A",
           "type": "Lab/Amali",
@@ -2712,9 +1881,17 @@ const COURSES = {
     "sections": {
       "S1": [
         {
+          "day": "Monday",
+          "time_start": "12:00",
+          "duration": 2,
+          "section": "S1 K",
+          "type": "Lecture",
+          "lecturer": "I-azma",
+          "venue": "I-BT4"
+        },
+        {
           "day": "Tuesday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
+          "time_start": "10:00",
           "duration": 2,
           "section": "S1 A",
           "type": "Lab/Amali",
@@ -2728,21 +1905,41 @@ const COURSES = {
   "BIS30803": {
     "name": "JENAYAH KOMPUTER DAN FORENSIK DIGITAL",
     "sections": {
-      "S1": [
+      "S9": [
+        {
+          "day": "Tuesday",
+          "time_start": "10:00",
+          "duration": 2,
+          "section": "S9 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-norbakiah",
+          "venue": "Unknown"
+        }
+      ],
+      "S10": [
+        {
+          "day": "Tuesday",
+          "time_start": "12:00",
+          "duration": 2,
+          "section": "S10 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-norbakiah",
+          "venue": "I-MFD-ARAS 2"
+        },
         {
           "day": "Friday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
+          "time_start": "10:00",
           "duration": 2,
           "section": "S10 K",
           "type": "Lecture",
           "lecturer": "I-norbakiah",
-          "venue": "I-PERP-BT1"
-        },
+          "venue": "Unknown"
+        }
+      ],
+      "S1": [
         {
           "day": "Wednesday",
-          "time_start": "12:00 - 01:00",
-          "time_end": "02:00 - 03:00",
+          "time_start": "12:00",
           "duration": 2,
           "section": "S1 A",
           "type": "Lab/Amali",
@@ -2750,70 +1947,15 @@ const COURSES = {
           "venue": "I-MFD-ARAS 2"
         }
       ],
-      "S10": [
-        {
-          "day": "Friday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 2,
-          "section": "S10 K",
-          "type": "Lecture",
-          "lecturer": "I-norbakiah",
-          "venue": "I-PERP-BT1"
-        },
-        {
-          "day": "Tuesday",
-          "time_start": "12:00 - 01:00",
-          "time_end": "02:00 - 03:00",
-          "duration": 2,
-          "section": "S10 A",
-          "type": "Lab/Amali",
-          "lecturer": "I-norbakiah",
-          "venue": "I-MFD-ARAS 2"
-        }
-      ],
       "S2": [
         {
-          "day": "Friday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 2,
-          "section": "S10 K",
-          "type": "Lecture",
-          "lecturer": "I-norbakiah",
-          "venue": "I-PERP-BT1"
-        },
-        {
           "day": "Thursday",
-          "time_start": "04:00 - 05:00",
-          "time_end": "07:00 - 08:00",
-          "duration": 3,
+          "time_start": "04:00",
+          "duration": 2,
           "section": "S2 A",
           "type": "Lab/Amali",
           "lecturer": "I-azma",
-          "venue": "I-MKP-ARA"
-        }
-      ],
-      "S9": [
-        {
-          "day": "Friday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 2,
-          "section": "S10 K",
-          "type": "Lecture",
-          "lecturer": "I-norbakiah",
-          "venue": "I-PERP-BT1"
-        },
-        {
-          "day": "Tuesday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 2,
-          "section": "S9 A",
-          "type": "Lab/Amali",
-          "lecturer": "I-norbakiah",
-          "venue": "I-MFD-ARAS"
+          "venue": "Unknown"
         }
       ]
     },
@@ -2829,24 +1971,22 @@ const COURSES = {
     "sections": {
       "S1": [
         {
-          "day": "Friday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "10:00 - 11:00",
-          "duration": 2,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-norbakiah",
-          "venue": "I-PERP-BT10-GS"
-        },
-        {
           "day": "Tuesday",
-          "time_start": "02:00 - 03:00",
-          "time_end": "04:00 - 05:00",
+          "time_start": "04:00",
           "duration": 2,
           "section": "S1 A",
           "type": "Lab/Amali",
           "lecturer": "I-norbakiah",
           "venue": "I-MKK-ARAS 2"
+        },
+        {
+          "day": "Friday",
+          "time_start": "08:00",
+          "duration": 2,
+          "section": "S1 K",
+          "type": "Lecture",
+          "lecturer": "I-norbakiah",
+          "venue": "I-PERP-BT10-GS"
         }
       ]
     },
@@ -2855,21 +1995,30 @@ const COURSES = {
   "BIS33203": {
     "name": "PIAWAIAN KESELAMATAN MAKLUMAT",
     "sections": {
-      "S1": [
+      "S2": [
         {
           "day": "Monday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
+          "time_start": "10:00",
           "duration": 2,
           "section": "S2 K",
           "type": "Lecture",
           "lecturer": "I-norbakiah",
-          "venue": "I-C12-101-G"
+          "venue": "Unknown"
         },
         {
+          "day": "Thursday",
+          "time_start": "04:00",
+          "duration": 2,
+          "section": "S2 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-norbakiah",
+          "venue": "Unknown"
+        }
+      ],
+      "S1": [
+        {
           "day": "Monday",
-          "time_start": "01:00 - 02:00",
-          "time_end": "03:00 - 04:00",
+          "time_start": "02:00",
           "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
@@ -2878,45 +2027,12 @@ const COURSES = {
         },
         {
           "day": "Thursday",
-          "time_start": "01:00 - 02:00",
-          "time_end": "03:00 - 04:00",
+          "time_start": "02:00",
           "duration": 2,
           "section": "S1 A",
           "type": "Lab/Amali",
           "lecturer": "I-rahmi",
           "venue": "I-MFD-ARAS 2"
-        }
-      ],
-      "S2": [
-        {
-          "day": "Monday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 2,
-          "section": "S2 K",
-          "type": "Lecture",
-          "lecturer": "I-norbakiah",
-          "venue": "I-C12-101-G"
-        },
-        {
-          "day": "Monday",
-          "time_start": "01:00 - 02:00",
-          "time_end": "03:00 - 04:00",
-          "duration": 2,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-rahmi",
-          "venue": "I-FSKTM-BS1"
-        },
-        {
-          "day": "Thursday",
-          "time_start": "03:00 - 04:00",
-          "time_end": "06:00 - 07:00",
-          "duration": 3,
-          "section": "S2 A",
-          "type": "Lab/Amali",
-          "lecturer": "I-norbakiah",
-          "venue": "I-MFD-ARA"
         }
       ]
     },
@@ -2932,20 +2048,9 @@ const COURSES = {
     "sections": {
       "S2": [
         {
-          "day": "Thursday",
-          "time_start": "11:00 - 12:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 1,
-          "section": "S9 K",
-          "type": "Lecture",
-          "lecturer": "I-feresa",
-          "venue": "I-AUDITORI"
-        },
-        {
           "day": "Wednesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
+          "time_start": "08:00",
+          "duration": 2,
           "section": "S2 A",
           "type": "Lab/Amali",
           "lecturer": "I-feresa",
@@ -2955,23 +2060,21 @@ const COURSES = {
       "S9": [
         {
           "day": "Thursday",
-          "time_start": "11:00 - 12:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 1,
+          "time_start": "10:00",
+          "duration": 2,
           "section": "S9 K",
           "type": "Lecture",
           "lecturer": "I-feresa",
-          "venue": "I-AUDITORI"
+          "venue": "Unknown"
         },
         {
           "day": "Friday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
+          "time_start": "08:00",
+          "duration": 2,
           "section": "S9 A",
           "type": "Lab/Amali",
           "lecturer": "I-feresa",
-          "venue": "I-C12-101-"
+          "venue": "Unknown"
         }
       ]
     },
@@ -2980,48 +2083,35 @@ const COURSES = {
   "BIS33703": {
     "name": "PENILAIAN DAN PENGUJIAN KESELAMATAN",
     "sections": {
-      "S1": [
-        {
-          "day": "Tuesday",
-          "time_start": "12:00 - 01:00",
-          "time_end": "03:00 - 04:00",
-          "duration": 3,
-          "section": "S9 K",
-          "type": "Lecture",
-          "lecturer": "I-malik",
-          "venue": "I-AUDITORIU"
-        },
-        {
-          "day": "Wednesday",
-          "time_start": "12:00 - 01:00",
-          "time_end": "03:00 - 04:00",
-          "duration": 3,
-          "section": "S1 A",
-          "type": "Lab/Amali",
-          "lecturer": "I-malik",
-          "venue": "I-ISYS-ARAS"
-        }
-      ],
       "S9": [
         {
           "day": "Tuesday",
-          "time_start": "12:00 - 01:00",
-          "time_end": "03:00 - 04:00",
-          "duration": 3,
+          "time_start": "02:00",
+          "duration": 2,
           "section": "S9 K",
           "type": "Lecture",
           "lecturer": "I-malik",
-          "venue": "I-AUDITORIU"
+          "venue": "Unknown"
         },
         {
           "day": "Wednesday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
+          "time_start": "10:00",
           "duration": 2,
           "section": "S9 A",
           "type": "Lab/Amali",
           "lecturer": "I-malik",
           "venue": "I-MKK-ARAS 2"
+        }
+      ],
+      "S1": [
+        {
+          "day": "Wednesday",
+          "time_start": "02:00",
+          "duration": 2,
+          "section": "S1 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-malik",
+          "venue": "Unknown"
         }
       ]
     },
@@ -3033,23 +2123,21 @@ const COURSES = {
       "S1": [
         {
           "day": "Monday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
+          "time_start": "08:00",
+          "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
           "lecturer": "I-nazri",
-          "venue": "I-PERP-BT5-GS"
+          "venue": "Unknown"
         },
         {
           "day": "Thursday",
-          "time_start": "03:00 - 04:00",
-          "time_end": "06:00 - 07:00",
-          "duration": 3,
+          "time_start": "04:00",
+          "duration": 2,
           "section": "S1 A",
           "type": "Lab/Amali",
           "lecturer": "I-nazri",
-          "venue": "I-MP-ARAS"
+          "venue": "Unknown"
         }
       ]
     },
@@ -3066,18 +2154,16 @@ const COURSES = {
       "S1": [
         {
           "day": "Tuesday",
-          "time_start": "04:00 - 05:00",
-          "time_end": "07:00 - 08:00",
-          "duration": 3,
+          "time_start": "04:00",
+          "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
           "lecturer": "I-azah",
-          "venue": "I-AUDITORIU"
+          "venue": "I-Auditorium"
         },
         {
           "day": "Thursday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
+          "time_start": "10:00",
           "duration": 2,
           "section": "S1 A",
           "type": "Lab/Amali",
@@ -3087,20 +2173,9 @@ const COURSES = {
       ],
       "S3": [
         {
-          "day": "Tuesday",
-          "time_start": "04:00 - 05:00",
-          "time_end": "07:00 - 08:00",
-          "duration": 3,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-azah",
-          "venue": "I-AUDITORIU"
-        },
-        {
           "day": "Thursday",
-          "time_start": "01:00 - 02:00",
-          "time_end": "04:00 - 05:00",
-          "duration": 3,
+          "time_start": "02:00",
+          "duration": 2,
           "section": "S3 A",
           "type": "Lab/Amali",
           "lecturer": "I-mdfirdaus",
@@ -3115,24 +2190,22 @@ const COURSES = {
     "sections": {
       "S1": [
         {
-          "day": "Thursday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "10:00 - 11:00",
-          "duration": 2,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-mdfirdaus",
-          "venue": "I-BT4"
-        },
-        {
           "day": "Wednesday",
-          "time_start": "12:00 - 01:00",
-          "time_end": "02:00 - 03:00",
+          "time_start": "02:00",
           "duration": 2,
           "section": "S1 T",
           "type": "Tutorial",
           "lecturer": "I-mdfirdaus",
           "venue": "I-BT3"
+        },
+        {
+          "day": "Thursday",
+          "time_start": "08:00",
+          "duration": 2,
+          "section": "S1 K",
+          "type": "Lecture",
+          "lecturer": "I-mdfirdaus",
+          "venue": "I-BT4"
         }
       ]
     },
@@ -3146,70 +2219,46 @@ const COURSES = {
   "BIT11603": {
     "name": "STATISTIK",
     "sections": {
-      "S1": [
-        {
-          "day": "Thursday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-radiah",
-          "venue": "I-FSKTM-BS"
-        },
+      "S3": [
         {
           "day": "Tuesday",
-          "time_start": "01:00 - 02:00",
-          "time_end": "04:00 - 05:00",
-          "duration": 3,
-          "section": "S1 A",
+          "time_start": "08:00",
+          "duration": 2,
+          "section": "S3 A",
           "type": "Lab/Amali",
           "lecturer": "I-radiah",
-          "venue": "I-MSK-ARAS"
+          "venue": "I-MSK-ARAS 3"
         }
       ],
       "S2": [
         {
-          "day": "Thursday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-radiah",
-          "venue": "I-FSKTM-BS"
-        },
-        {
           "day": "Tuesday",
-          "time_start": "11:00 - 12:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 1,
+          "time_start": "10:00",
+          "duration": 2,
           "section": "S2 A",
           "type": "Lab/Amali",
           "lecturer": "I-radiah",
           "venue": "I-MSK-ARAS 3"
         }
       ],
-      "S3": [
+      "S1": [
+        {
+          "day": "Tuesday",
+          "time_start": "02:00",
+          "duration": 2,
+          "section": "S1 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-radiah",
+          "venue": "Unknown"
+        },
         {
           "day": "Thursday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
+          "time_start": "08:00",
+          "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
           "lecturer": "I-radiah",
-          "venue": "I-FSKTM-BS"
-        },
-        {
-          "day": "Tuesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
-          "section": "S3 A",
-          "type": "Lab/Amali",
-          "lecturer": "I-radiah",
-          "venue": "I-MSK-ARAS 3"
+          "venue": "Unknown"
         }
       ]
     },
@@ -3221,9 +2270,8 @@ const COURSES = {
       "S1": [
         {
           "day": "Monday",
-          "time_start": "09:00 - 10:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 3,
+          "time_start": "09:00",
+          "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
           "lecturer": "I-rozlini",
@@ -3231,35 +2279,23 @@ const COURSES = {
         },
         {
           "day": "Wednesday",
-          "time_start": "12:00 - 01:00",
-          "time_end": "03:00 - 04:00",
-          "duration": 3,
+          "time_start": "12:00",
+          "duration": 2,
           "section": "S1 A",
           "type": "Lab/Amali",
           "lecturer": "I-rozlini",
-          "venue": "I-ISYS-ARAS"
+          "venue": "Unknown"
         }
       ],
       "S3": [
         {
-          "day": "Monday",
-          "time_start": "09:00 - 10:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 3,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-rozlini",
-          "venue": "I-B8-T1-GS"
-        },
-        {
           "day": "Wednesday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
+          "time_start": "10:00",
           "duration": 2,
           "section": "S3 A",
           "type": "Lab/Amali",
           "lecturer": "I-rozlini",
-          "venue": "I-ISYS-ARAS"
+          "venue": "Unknown"
         }
       ]
     },
@@ -3276,8 +2312,7 @@ const COURSES = {
       "S1": [
         {
           "day": "Tuesday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
+          "time_start": "10:00",
           "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
@@ -3286,8 +2321,7 @@ const COURSES = {
         },
         {
           "day": "Thursday",
-          "time_start": "01:00 - 02:00",
-          "time_end": "03:00 - 04:00",
+          "time_start": "02:00",
           "duration": 2,
           "section": "S1 A",
           "type": "Lab/Amali",
@@ -3297,19 +2331,8 @@ const COURSES = {
       ],
       "S2": [
         {
-          "day": "Tuesday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 2,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-mdshukri",
-          "venue": "I-B8-T1-GS"
-        },
-        {
           "day": "Thursday",
-          "time_start": "03:00 - 04:00",
-          "time_end": "05:00 - 06:00",
+          "time_start": "04:00",
           "duration": 2,
           "section": "S2 A",
           "type": "Lab/Amali",
@@ -3319,19 +2342,8 @@ const COURSES = {
       ],
       "S3": [
         {
-          "day": "Tuesday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 2,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-mdshukri",
-          "venue": "I-B8-T1-GS"
-        },
-        {
           "day": "Friday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "10:00 - 11:00",
+          "time_start": "08:00",
           "duration": 2,
           "section": "S3 A",
           "type": "Lab/Amali",
@@ -3341,19 +2353,8 @@ const COURSES = {
       ],
       "S4": [
         {
-          "day": "Tuesday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 2,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-mdshukri",
-          "venue": "I-B8-T1-GS"
-        },
-        {
           "day": "Friday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
+          "time_start": "10:00",
           "duration": 2,
           "section": "S4 A",
           "type": "Lab/Amali",
@@ -3375,63 +2376,28 @@ const COURSES = {
       "S1": [
         {
           "day": "Wednesday",
-          "time_start": "01:00 - 02:00",
-          "time_end": "04:00 - 05:00",
-          "duration": 3,
+          "time_start": "02:00",
+          "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
           "lecturer": "I-yana",
-          "venue": "I-AUDITORIU"
+          "venue": "Unknown"
         },
         {
           "day": "Friday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
+          "time_start": "08:00",
+          "duration": 2,
           "section": "S1 A",
           "type": "Lab/Amali",
           "lecturer": "I-yana",
-          "venue": "I-MP-ARAS"
-        }
-      ],
-      "S2": [
-        {
-          "day": "Wednesday",
-          "time_start": "01:00 - 02:00",
-          "time_end": "04:00 - 05:00",
-          "duration": 3,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-yana",
-          "venue": "I-AUDITORIU"
-        },
-        {
-          "day": "Friday",
-          "time_start": "11:00 - 12:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 1,
-          "section": "S2 A",
-          "type": "Lab/Amali",
-          "lecturer": "I-yana",
-          "venue": "I-MP-ARAS 1"
+          "venue": "Unknown"
         }
       ],
       "S3": [
         {
-          "day": "Wednesday",
-          "time_start": "01:00 - 02:00",
-          "time_end": "04:00 - 05:00",
-          "duration": 3,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-yana",
-          "venue": "I-AUDITORIU"
-        },
-        {
           "day": "Thursday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
+          "time_start": "08:00",
+          "duration": 2,
           "section": "S3 A",
           "type": "Lab/Amali",
           "lecturer": "I-yana",
@@ -3440,21 +2406,21 @@ const COURSES = {
       ],
       "S4": [
         {
-          "day": "Wednesday",
-          "time_start": "01:00 - 02:00",
-          "time_end": "04:00 - 05:00",
-          "duration": 3,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-yana",
-          "venue": "I-AUDITORIU"
-        },
-        {
           "day": "Thursday",
-          "time_start": "11:00 - 12:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 1,
+          "time_start": "10:00",
+          "duration": 2,
           "section": "S4 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-yana",
+          "venue": "I-MP-ARAS 1"
+        }
+      ],
+      "S2": [
+        {
+          "day": "Friday",
+          "time_start": "10:00",
+          "duration": 2,
+          "section": "S2 A",
           "type": "Lab/Amali",
           "lecturer": "I-yana",
           "venue": "I-MP-ARAS 1"
@@ -3466,66 +2432,11 @@ const COURSES = {
   "BIT20703": {
     "name": "RANGKAIAN DAN KOMUNIKASI DATA",
     "sections": {
-      "S1": [
-        {
-          "day": "Wednesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-firkhan",
-          "venue": "I-B8-T1-GS"
-        },
-        {
-          "day": "Tuesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
-          "section": "S1 A",
-          "type": "Lab/Amali",
-          "lecturer": "I-firkhan",
-          "venue": "I-CISCO-ARA"
-        }
-      ],
-      "S2": [
-        {
-          "day": "Wednesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-firkhan",
-          "venue": "I-B8-T1-GS"
-        },
-        {
-          "day": "Tuesday",
-          "time_start": "01:00 - 02:00",
-          "time_end": "04:00 - 05:00",
-          "duration": 3,
-          "section": "S2 A",
-          "type": "Lab/Amali",
-          "lecturer": "I-firkhan",
-          "venue": "I-CISCO-ARA"
-        }
-      ],
       "S3": [
         {
-          "day": "Wednesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-firkhan",
-          "venue": "I-B8-T1-GS"
-        },
-        {
           "day": "Monday",
-          "time_start": "01:00 - 02:00",
-          "time_end": "04:00 - 05:00",
-          "duration": 3,
+          "time_start": "02:00",
+          "duration": 2,
           "section": "S3 A",
           "type": "Lab/Amali",
           "lecturer": "I-firkhan",
@@ -3534,24 +2445,44 @@ const COURSES = {
       ],
       "S4": [
         {
-          "day": "Wednesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-firkhan",
-          "venue": "I-B8-T1-GS"
-        },
-        {
           "day": "Monday",
-          "time_start": "04:00 - 05:00",
-          "time_end": "06:00 - 07:00",
+          "time_start": "04:00",
           "duration": 2,
           "section": "S4 A",
           "type": "Lab/Amali",
           "lecturer": "I-firkhan",
           "venue": "I-CISCO-ARAS 2"
+        }
+      ],
+      "S1": [
+        {
+          "day": "Tuesday",
+          "time_start": "08:00",
+          "duration": 2,
+          "section": "S1 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-firkhan",
+          "venue": "Unknown"
+        },
+        {
+          "day": "Wednesday",
+          "time_start": "08:00",
+          "duration": 2,
+          "section": "S1 K",
+          "type": "Lecture",
+          "lecturer": "I-firkhan",
+          "venue": "I-B8-T1-GS"
+        }
+      ],
+      "S2": [
+        {
+          "day": "Tuesday",
+          "time_start": "02:00",
+          "duration": 2,
+          "section": "S2 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-firkhan",
+          "venue": "Unknown"
         }
       ]
     },
@@ -3562,20 +2493,9 @@ const COURSES = {
     "sections": {
       "S1": [
         {
-          "day": "Wednesday",
-          "time_start": "03:00 - 04:00",
-          "time_end": "06:00 - 07:00",
-          "duration": 3,
-          "section": "S3 K",
-          "type": "Lecture",
-          "lecturer": "I-shahdatun",
-          "venue": "I-BT1"
-        },
-        {
           "day": "Monday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
+          "time_start": "08:00",
+          "duration": 2,
           "section": "S1 A",
           "type": "Lab/Amali",
           "lecturer": "I-mnazim",
@@ -3585,13 +2505,21 @@ const COURSES = {
       "S3": [
         {
           "day": "Wednesday",
-          "time_start": "03:00 - 04:00",
-          "time_end": "06:00 - 07:00",
-          "duration": 3,
+          "time_start": "04:00",
+          "duration": 2,
           "section": "S3 K",
           "type": "Lecture",
           "lecturer": "I-shahdatun",
           "venue": "I-BT1"
+        },
+        {
+          "day": "Thursday",
+          "time_start": "12:00",
+          "duration": 2,
+          "section": "S3 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-shahdatun",
+          "venue": "I-MP-ARAS 1"
         }
       ]
     },
@@ -3602,24 +2530,22 @@ const COURSES = {
     "sections": {
       "S1": [
         {
+          "day": "Monday",
+          "time_start": "02:00",
+          "duration": 2,
+          "section": "S1 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-norlida",
+          "venue": "Unknown"
+        },
+        {
           "day": "Tuesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
+          "time_start": "08:00",
+          "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
           "lecturer": "I-norlida",
           "venue": "I-BT4"
-        },
-        {
-          "day": "Monday",
-          "time_start": "01:00 - 02:00",
-          "time_end": "04:00 - 05:00",
-          "duration": 3,
-          "section": "S1 A",
-          "type": "Lab/Amali",
-          "lecturer": "I-norlida",
-          "venue": "I-MSD-ARAS"
         }
       ]
     },
@@ -3631,8 +2557,7 @@ const COURSES = {
       "S1": [
         {
           "day": "Friday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
+          "time_start": "10:00",
           "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
@@ -3653,24 +2578,22 @@ const COURSES = {
     "sections": {
       "S1": [
         {
+          "day": "Tuesday",
+          "time_start": "10:00",
+          "duration": 2,
+          "section": "S1 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-shamsulm",
+          "venue": "Unknown"
+        },
+        {
           "day": "Wednesday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
+          "time_start": "10:00",
           "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
           "lecturer": "I-shamsulm",
           "venue": "I-BT1"
-        },
-        {
-          "day": "Tuesday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 2,
-          "section": "S1 A",
-          "type": "Lab/Amali",
-          "lecturer": "I-shamsulm",
-          "venue": "I-MKK-ARAS"
         }
       ]
     },
@@ -3682,8 +2605,7 @@ const COURSES = {
       "S1": [
         {
           "day": "Monday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
+          "time_start": "10:00",
           "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
@@ -3692,17 +2614,27 @@ const COURSES = {
         },
         {
           "day": "Tuesday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "02:00 - 03:00",
-          "duration": 4,
+          "time_start": "10:00",
+          "duration": 2,
           "section": "S1 A",
           "type": "Lab/Amali",
           "lecturer": "I-feresa",
           "venue": "I-C12-101-GS"
         }
+      ],
+      "S2": [
+        {
+          "day": "Tuesday",
+          "time_start": "12:00",
+          "duration": 2,
+          "section": "S2 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-feresa",
+          "venue": "Unknown"
+        }
       ]
     },
-    "hasMultipleSections": false
+    "hasMultipleSections": true
   },
   "BIT22103": {
     "name": "TEKNOLOGI SISTEM BERSEPADU",
@@ -3710,18 +2642,16 @@ const COURSES = {
       "S1": [
         {
           "day": "Tuesday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
+          "time_start": "10:00",
           "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
           "lecturer": "I-nasar",
-          "venue": "I-PERP-BT8-"
+          "venue": "I-PERP-BT8"
         },
         {
           "day": "Wednesday",
-          "time_start": "03:00 - 04:00",
-          "time_end": "05:00 - 06:00",
+          "time_start": "04:00",
           "duration": 2,
           "section": "S1 A",
           "type": "Lab/Amali",
@@ -3731,24 +2661,13 @@ const COURSES = {
       ],
       "S2": [
         {
-          "day": "Tuesday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 2,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-nasar",
-          "venue": "I-PERP-BT8-"
-        },
-        {
           "day": "Wednesday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
+          "time_start": "10:00",
           "duration": 2,
           "section": "S2 A",
           "type": "Lab/Amali",
           "lecturer": "I-nasar",
-          "venue": "I-C12-101-G"
+          "venue": "I-C12-101-GS"
         }
       ]
     },
@@ -3765,18 +2684,16 @@ const COURSES = {
       "S1": [
         {
           "day": "Wednesday",
-          "time_start": "12:00 - 01:00",
-          "time_end": "03:00 - 04:00",
-          "duration": 3,
+          "time_start": "02:00",
+          "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
           "lecturer": "I-noramalina",
-          "venue": "I-PERP-BT9-"
+          "venue": "Unknown"
         },
         {
           "day": "Thursday",
-          "time_start": "03:00 - 04:00",
-          "time_end": "05:00 - 06:00",
+          "time_start": "04:00",
           "duration": 2,
           "section": "S1 A",
           "type": "Lab/Amali",
@@ -3784,45 +2701,23 @@ const COURSES = {
           "venue": "I-MPPER-ARAS 1"
         }
       ],
-      "S2": [
-        {
-          "day": "Wednesday",
-          "time_start": "12:00 - 01:00",
-          "time_end": "03:00 - 04:00",
-          "duration": 3,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-noramalina",
-          "venue": "I-PERP-BT9-"
-        },
+      "S3": [
         {
           "day": "Thursday",
-          "time_start": "12:00 - 01:00",
-          "time_end": "03:00 - 04:00",
-          "duration": 3,
-          "section": "S2 A",
+          "time_start": "10:00",
+          "duration": 2,
+          "section": "S3 A",
           "type": "Lab/Amali",
           "lecturer": "I-noramalina",
           "venue": "I-MPPER-ARAS 1"
         }
       ],
-      "S3": [
-        {
-          "day": "Wednesday",
-          "time_start": "12:00 - 01:00",
-          "time_end": "03:00 - 04:00",
-          "duration": 3,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-noramalina",
-          "venue": "I-PERP-BT9-"
-        },
+      "S2": [
         {
           "day": "Thursday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
+          "time_start": "02:00",
           "duration": 2,
-          "section": "S3 A",
+          "section": "S2 A",
           "type": "Lab/Amali",
           "lecturer": "I-noramalina",
           "venue": "I-MPPER-ARAS 1"
@@ -3837,18 +2732,16 @@ const COURSES = {
       "S1": [
         {
           "day": "Monday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
+          "time_start": "10:00",
           "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
           "lecturer": "I-aizi",
-          "venue": "I-PERP-BT1-"
+          "venue": "I-PERP-BT1"
         },
         {
           "day": "Wednesday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
+          "time_start": "10:00",
           "duration": 2,
           "section": "S1 A",
           "type": "Lab/Amali",
@@ -3858,19 +2751,8 @@ const COURSES = {
       ],
       "S2": [
         {
-          "day": "Monday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 2,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-aizi",
-          "venue": "I-PERP-BT1-"
-        },
-        {
           "day": "Wednesday",
-          "time_start": "03:00 - 04:00",
-          "time_end": "05:00 - 06:00",
+          "time_start": "04:00",
           "duration": 2,
           "section": "S2 A",
           "type": "Lab/Amali",
@@ -3887,8 +2769,7 @@ const COURSES = {
       "S1": [
         {
           "day": "Monday",
-          "time_start": "12:00 - 01:00",
-          "time_end": "02:00 - 03:00",
+          "time_start": "02:00",
           "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
@@ -3897,8 +2778,7 @@ const COURSES = {
         },
         {
           "day": "Tuesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "10:00 - 11:00",
+          "time_start": "08:00",
           "duration": 2,
           "section": "S1 A",
           "type": "Lab/Amali",
@@ -3924,24 +2804,22 @@ const COURSES = {
     "sections": {
       "S1": [
         {
-          "day": "Wednesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-shahdatun",
-          "venue": "I-BT2"
-        },
-        {
           "day": "Tuesday",
-          "time_start": "01:00 - 02:00",
-          "time_end": "03:00 - 04:00",
+          "time_start": "02:00",
           "duration": 2,
           "section": "S1 A",
           "type": "Lab/Amali",
           "lecturer": "I-shahdatun",
           "venue": "I-MPPER-ARAS 1"
+        },
+        {
+          "day": "Wednesday",
+          "time_start": "08:00",
+          "duration": 2,
+          "section": "S1 K",
+          "type": "Lecture",
+          "lecturer": "I-shahdatun",
+          "venue": "I-BT2"
         }
       ]
     },
@@ -3963,8 +2841,7 @@ const COURSES = {
       "S1": [
         {
           "day": "Monday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
+          "time_start": "10:00",
           "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
@@ -3985,19 +2862,8 @@ const COURSES = {
     "sections": {
       "S1": [
         {
-          "day": "Friday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 2,
-          "section": "S2 K",
-          "type": "Lecture",
-          "lecturer": "I-azizulr",
-          "venue": "I-B8-T1-GS"
-        },
-        {
           "day": "Tuesday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
+          "time_start": "10:00",
           "duration": 2,
           "section": "S1 A",
           "type": "Lab/Amali",
@@ -4007,41 +2873,28 @@ const COURSES = {
       ],
       "S2": [
         {
-          "day": "Friday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 2,
-          "section": "S2 K",
-          "type": "Lecture",
-          "lecturer": "I-azizulr",
-          "venue": "I-B8-T1-GS"
-        },
-        {
           "day": "Thursday",
-          "time_start": "02:00 - 03:00",
-          "time_end": "04:00 - 05:00",
+          "time_start": "02:00",
           "duration": 2,
           "section": "S2 A",
           "type": "Lab/Amali",
           "lecturer": "I-azizulr",
           "venue": "I-MSD-ARAS 0"
-        }
-      ],
-      "S3": [
+        },
         {
           "day": "Friday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
+          "time_start": "10:00",
           "duration": 2,
           "section": "S2 K",
           "type": "Lecture",
           "lecturer": "I-azizulr",
           "venue": "I-B8-T1-GS"
-        },
+        }
+      ],
+      "S3": [
         {
           "day": "Thursday",
-          "time_start": "04:00 - 05:00",
-          "time_end": "06:00 - 07:00",
+          "time_start": "04:00",
           "duration": 2,
           "section": "S3 A",
           "type": "Lab/Amali",
@@ -4058,9 +2911,8 @@ const COURSES = {
       "S1": [
         {
           "day": "Monday",
-          "time_start": "02:00 - 03:00",
-          "time_end": "06:00 - 07:00",
-          "duration": 4,
+          "time_start": "04:00",
+          "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
           "lecturer": "I-mdzaki",
@@ -4068,57 +2920,34 @@ const COURSES = {
         },
         {
           "day": "Thursday",
-          "time_start": "02:00 - 03:00",
-          "time_end": "06:00 - 07:00",
-          "duration": 4,
+          "time_start": "04:00",
+          "duration": 2,
           "section": "S1 A",
           "type": "Lab/Amali",
           "lecturer": "I-mdzaki",
-          "venue": "I-ISYS-ARA"
-        }
-      ],
-      "S2": [
-        {
-          "day": "Monday",
-          "time_start": "02:00 - 03:00",
-          "time_end": "06:00 - 07:00",
-          "duration": 4,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-mdzaki",
-          "venue": "I-B8-T1-GS"
-        },
-        {
-          "day": "Thursday",
-          "time_start": "12:00 - 01:00",
-          "time_end": "02:00 - 03:00",
-          "duration": 2,
-          "section": "S2 A",
-          "type": "Lab/Amali",
-          "lecturer": "I-mdzaki",
-          "venue": "I-MP-ARAS 1"
+          "venue": "Unknown"
         }
       ],
       "S4": [
         {
-          "day": "Monday",
-          "time_start": "02:00 - 03:00",
-          "time_end": "06:00 - 07:00",
-          "duration": 4,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-mdzaki",
-          "venue": "I-B8-T1-GS"
-        },
-        {
           "day": "Thursday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
+          "time_start": "10:00",
           "duration": 2,
           "section": "S4 A",
           "type": "Lab/Amali",
           "lecturer": "I-mdzaki",
           "venue": "I-MKP-ARAS 1"
+        }
+      ],
+      "S2": [
+        {
+          "day": "Thursday",
+          "time_start": "02:00",
+          "duration": 2,
+          "section": "S2 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-mdzaki",
+          "venue": "I-MP-ARAS 1"
         }
       ]
     },
@@ -4135,38 +2964,35 @@ const COURSES = {
       "S1": [
         {
           "day": "Friday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
+          "time_start": "08:00",
+          "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
           "lecturer": "I-nureize",
-          "venue": "I-B8-T1-GS"
+          "venue": "Unknown"
         }
       ]
     },
     "hasMultipleSections": false
   },
   "BIT34103": {
-    "name": "Pembangunan Aplikasi Mudah Alih",
+    "name": "PEMBANGUNAN APLIKASI MUDAH ALIH",
     "sections": {
-      "S1": [
+      "S4": [
         {
-          "day": "Thursday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
-          "section": "S1 A",
+          "day": "Monday",
+          "time_start": "08:00",
+          "duration": 2,
+          "section": "S4 A",
           "type": "Lab/Amali",
           "lecturer": "I-haziqr",
-          "venue": "I-MPPER-AR"
+          "venue": "I-MPPER-ARAS 1"
         }
       ],
       "S3": [
         {
           "day": "Tuesday",
-          "time_start": "04:00 - 05:00",
-          "time_end": "06:00 - 07:00",
+          "time_start": "04:00",
           "duration": 2,
           "section": "S3 A",
           "type": "Lab/Amali",
@@ -4174,13 +3000,32 @@ const COURSES = {
           "venue": "I-MPPER-ARAS 1"
         }
       ],
-      "S4": [
+      "S1": [
         {
-          "day": "Monday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
-          "section": "S4 A",
+          "day": "Wednesday",
+          "time_start": "12:00",
+          "duration": 2,
+          "section": "S1 K",
+          "type": "Lecture",
+          "lecturer": "I-haziqr",
+          "venue": "I-B8-T1-GS"
+        },
+        {
+          "day": "Thursday",
+          "time_start": "08:00",
+          "duration": 2,
+          "section": "S1 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-haziqr",
+          "venue": "Unknown"
+        }
+      ],
+      "S2": [
+        {
+          "day": "Thursday",
+          "time_start": "12:00",
+          "duration": 2,
+          "section": "S2 A",
           "type": "Lab/Amali",
           "lecturer": "I-haziqr",
           "venue": "I-MPPER-ARAS 1"
@@ -4194,10 +3039,18 @@ const COURSES = {
     "sections": {
       "S1": [
         {
+          "day": "Monday",
+          "time_start": "12:00",
+          "duration": 2,
+          "section": "S1 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-shuhaida",
+          "venue": "I-C12-101-G"
+        },
+        {
           "day": "Wednesday",
-          "time_start": "01:00 - 02:00",
-          "time_end": "04:00 - 05:00",
-          "duration": 3,
+          "time_start": "02:00",
+          "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
           "lecturer": "I-shuhaida",
@@ -4206,19 +3059,8 @@ const COURSES = {
       ],
       "S3": [
         {
-          "day": "Wednesday",
-          "time_start": "01:00 - 02:00",
-          "time_end": "04:00 - 05:00",
-          "duration": 3,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-shuhaida",
-          "venue": "I-B8-T2-GS"
-        },
-        {
           "day": "Monday",
-          "time_start": "04:00 - 05:00",
-          "time_end": "06:00 - 07:00",
+          "time_start": "04:00",
           "duration": 2,
           "section": "S3 A",
           "type": "Lab/Amali",
@@ -4237,55 +3079,32 @@ const COURSES = {
   "BIT34503": {
     "name": "SAINS DATA",
     "sections": {
-      "S1": [
+      "S2": [
         {
           "day": "Wednesday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
+          "time_start": "10:00",
           "duration": 2,
           "section": "S2 K",
           "type": "Lecture",
           "lecturer": "I-suziyanti",
           "venue": "I-B8-T2-GS"
-        },
+        }
+      ],
+      "S1": [
         {
           "day": "Thursday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
+          "time_start": "10:00",
           "duration": 2,
           "section": "S1 A",
           "type": "Lab/Amali",
           "lecturer": "I-rozita",
-          "venue": "I-MM-ARAS"
-        }
-      ],
-      "S2": [
-        {
-          "day": "Wednesday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 2,
-          "section": "S2 K",
-          "type": "Lecture",
-          "lecturer": "I-suziyanti",
-          "venue": "I-B8-T2-GS"
+          "venue": "Unknown"
         }
       ],
       "S3": [
         {
-          "day": "Wednesday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 2,
-          "section": "S2 K",
-          "type": "Lecture",
-          "lecturer": "I-suziyanti",
-          "venue": "I-B8-T2-GS"
-        },
-        {
           "day": "Thursday",
-          "time_start": "12:00 - 01:00",
-          "time_end": "02:00 - 03:00",
+          "time_start": "12:00",
           "duration": 2,
           "section": "S3 A",
           "type": "Lab/Amali",
@@ -4309,31 +3128,61 @@ const COURSES = {
   "BIW20303": {
     "name": "REKABENTUK WEB",
     "sections": {
-      "S1": [
+      "S10": [
+        {
+          "day": "Tuesday",
+          "time_start": "10:00",
+          "duration": 2,
+          "section": "S10 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-xhtay",
+          "venue": "I-MTW-ARAS 3"
+        }
+      ],
+      "S9": [
+        {
+          "day": "Tuesday",
+          "time_start": "12:00",
+          "duration": 2,
+          "section": "S9 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-xhtay",
+          "venue": "I-MTW-ARAS 3"
+        }
+      ],
+      "S5": [
         {
           "day": "Wednesday",
-          "time_start": "11:00 - 12:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 1,
+          "time_start": "10:00",
+          "duration": 2,
           "section": "S5 K",
           "type": "Lecture",
           "lecturer": "I-hana",
-          "venue": "I-PERP-BT5-"
+          "venue": "Unknown"
         },
         {
+          "day": "Friday",
+          "time_start": "10:00",
+          "duration": 2,
+          "section": "S5 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-hana",
+          "venue": "I-MPI-ARAS 3"
+        }
+      ],
+      "S1": [
+        {
           "day": "Wednesday",
-          "time_start": "02:00 - 03:00",
-          "time_end": "05:00 - 06:00",
-          "duration": 3,
+          "time_start": "02:00",
+          "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
           "lecturer": "I-nurulaswa",
-          "venue": "I-PERP-BT1-"
+          "venue": "Unknown"
         },
         {
           "day": "Thursday",
-          "time_start": "12:00 - 01:00",
-          "time_end": "02:00 - 03:00",
+          "time_start": "12:00",
           "duration": 2,
           "section": "S1 A",
           "type": "Lab/Amali",
@@ -4341,63 +3190,10 @@ const COURSES = {
           "venue": "I-MPI-ARAS 3"
         }
       ],
-      "S10": [
-        {
-          "day": "Wednesday",
-          "time_start": "11:00 - 12:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 1,
-          "section": "S5 K",
-          "type": "Lecture",
-          "lecturer": "I-hana",
-          "venue": "I-PERP-BT5-"
-        },
-        {
-          "day": "Wednesday",
-          "time_start": "02:00 - 03:00",
-          "time_end": "05:00 - 06:00",
-          "duration": 3,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-nurulaswa",
-          "venue": "I-PERP-BT1-"
-        },
-        {
-          "day": "Tuesday",
-          "time_start": "11:00 - 12:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 1,
-          "section": "S10 A",
-          "type": "Lab/Amali",
-          "lecturer": "I-xhtay",
-          "venue": "I-MTW-ARAS 3"
-        }
-      ],
       "S2": [
         {
-          "day": "Wednesday",
-          "time_start": "11:00 - 12:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 1,
-          "section": "S5 K",
-          "type": "Lecture",
-          "lecturer": "I-hana",
-          "venue": "I-PERP-BT5-"
-        },
-        {
-          "day": "Wednesday",
-          "time_start": "02:00 - 03:00",
-          "time_end": "05:00 - 06:00",
-          "duration": 3,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-nurulaswa",
-          "venue": "I-PERP-BT1-"
-        },
-        {
           "day": "Thursday",
-          "time_start": "05:00 - 06:00",
-          "time_end": "07:00 - 08:00",
+          "time_start": "04:00",
           "duration": 2,
           "section": "S2 A",
           "type": "Lab/Amali",
@@ -4405,100 +3201,15 @@ const COURSES = {
           "venue": "I-MPI-ARAS 3"
         }
       ],
-      "S5": [
-        {
-          "day": "Wednesday",
-          "time_start": "11:00 - 12:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 1,
-          "section": "S5 K",
-          "type": "Lecture",
-          "lecturer": "I-hana",
-          "venue": "I-PERP-BT5-"
-        },
-        {
-          "day": "Wednesday",
-          "time_start": "02:00 - 03:00",
-          "time_end": "05:00 - 06:00",
-          "duration": 3,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-nurulaswa",
-          "venue": "I-PERP-BT1-"
-        },
-        {
-          "day": "Friday",
-          "time_start": "11:00 - 12:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 1,
-          "section": "S5 A",
-          "type": "Lab/Amali",
-          "lecturer": "I-hana",
-          "venue": "I-MPI-ARAS 3"
-        }
-      ],
       "S6": [
         {
-          "day": "Wednesday",
-          "time_start": "11:00 - 12:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 1,
-          "section": "S5 K",
-          "type": "Lecture",
-          "lecturer": "I-hana",
-          "venue": "I-PERP-BT5-"
-        },
-        {
-          "day": "Wednesday",
-          "time_start": "02:00 - 03:00",
-          "time_end": "05:00 - 06:00",
-          "duration": 3,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-nurulaswa",
-          "venue": "I-PERP-BT1-"
-        },
-        {
           "day": "Friday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
+          "time_start": "08:00",
+          "duration": 2,
           "section": "S6 A",
           "type": "Lab/Amali",
           "lecturer": "I-hana",
-          "venue": "I-MPI-ARAS"
-        }
-      ],
-      "S9": [
-        {
-          "day": "Wednesday",
-          "time_start": "11:00 - 12:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 1,
-          "section": "S5 K",
-          "type": "Lecture",
-          "lecturer": "I-hana",
-          "venue": "I-PERP-BT5-"
-        },
-        {
-          "day": "Wednesday",
-          "time_start": "02:00 - 03:00",
-          "time_end": "05:00 - 06:00",
-          "duration": 3,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-nurulaswa",
-          "venue": "I-PERP-BT1-"
-        },
-        {
-          "day": "Tuesday",
-          "time_start": "12:00 - 01:00",
-          "time_end": "02:00 - 03:00",
-          "duration": 2,
-          "section": "S9 A",
-          "type": "Lab/Amali",
-          "lecturer": "I-xhtay",
-          "venue": "I-MTW-ARAS 3"
+          "venue": "Unknown"
         }
       ]
     },
@@ -4510,9 +3221,8 @@ const COURSES = {
       "S5": [
         {
           "day": "Tuesday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "01:00 - 02:00",
-          "duration": 3,
+          "time_start": "10:00",
+          "duration": 2,
           "section": "S5 K",
           "type": "Lecture",
           "lecturer": "I-rosmamalmi",
@@ -4520,13 +3230,12 @@ const COURSES = {
         },
         {
           "day": "Thursday",
-          "time_start": "11:00 - 12:00",
-          "time_end": "01:00 - 02:00",
+          "time_start": "11:00",
           "duration": 2,
           "section": "S5 A",
           "type": "Lab/Amali",
           "lecturer": "I-rosmamalmi",
-          "venue": "I-MTW-ARA"
+          "venue": "Unknown"
         }
       ]
     },
@@ -4538,18 +3247,16 @@ const COURSES = {
       "S1": [
         {
           "day": "Tuesday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
+          "time_start": "10:00",
           "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
           "lecturer": "I-nurafiqah",
-          "venue": "I-PERP-BT5-"
+          "venue": "Unknown"
         },
         {
           "day": "Thursday",
-          "time_start": "01:00 - 02:00",
-          "time_end": "03:00 - 04:00",
+          "time_start": "02:00",
           "duration": 2,
           "section": "S1 A",
           "type": "Lab/Amali",
@@ -4559,19 +3266,8 @@ const COURSES = {
       ],
       "S2": [
         {
-          "day": "Tuesday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 2,
-          "section": "S1 K",
-          "type": "Lecture",
-          "lecturer": "I-nurafiqah",
-          "venue": "I-PERP-BT5-"
-        },
-        {
           "day": "Wednesday",
-          "time_start": "01:00 - 02:00",
-          "time_end": "03:00 - 04:00",
+          "time_start": "02:00",
           "duration": 2,
           "section": "S2 A",
           "type": "Lab/Amali",
@@ -4603,23 +3299,21 @@ const COURSES = {
       "S5": [
         {
           "day": "Monday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 4,
+          "time_start": "08:00",
+          "duration": 2,
           "section": "S5 K",
           "type": "Lecture",
           "lecturer": "I-suhaimiabd",
-          "venue": "I-PERP-BT8-GS"
+          "venue": "Unknown"
         },
         {
           "day": "Tuesday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 4,
+          "time_start": "08:00",
+          "duration": 2,
           "section": "S5 A",
           "type": "Lab/Amali",
           "lecturer": "I-suhaimiabd",
-          "venue": "I-MPI-ARAS 3"
+          "venue": "Unknown"
         }
       ]
     },
@@ -4630,36 +3324,33 @@ const COURSES = {
     "sections": {
       "S13": [
         {
+          "day": "Wednesday",
+          "time_start": "12:00",
+          "duration": 2,
+          "section": "S13 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-zuraidin",
+          "venue": "I-MPI-ARAS 3"
+        },
+        {
           "day": "Thursday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
+          "time_start": "08:00",
+          "duration": 2,
           "section": "S13 K",
           "type": "Lecture",
           "lecturer": "I-zuraidin",
-          "venue": "I-PERP-BT6"
+          "venue": "Unknown"
         }
       ],
       "S6": [
         {
-          "day": "Thursday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
-          "section": "S13 K",
-          "type": "Lecture",
-          "lecturer": "I-zuraidin",
-          "venue": "I-PERP-BT6"
-        },
-        {
           "day": "Friday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
+          "time_start": "08:00",
+          "duration": 2,
           "section": "S6 A",
           "type": "Lab/Amali",
           "lecturer": "I-zuraidin",
-          "venue": "I-ISYS-ARA"
+          "venue": "Unknown"
         }
       ]
     },
@@ -4668,48 +3359,35 @@ const COURSES = {
   "BIW33703": {
     "name": "PENGKOMPUTERAN AWAN",
     "sections": {
-      "S13": [
-        {
-          "day": "Wednesday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 2,
-          "section": "S13 K",
-          "type": "Lecture",
-          "lecturer": "I-zuraidin",
-          "venue": "I-BT2"
-        },
-        {
-          "day": "Tuesday",
-          "time_start": "03:00 - 04:00",
-          "time_end": "06:00 - 07:00",
-          "duration": 3,
-          "section": "S13 A",
-          "type": "Lab/Amali",
-          "lecturer": "I-zuraidin",
-          "venue": "I-MPI-ARAS 3"
-        }
-      ],
       "S6": [
         {
-          "day": "Wednesday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 2,
-          "section": "S13 K",
-          "type": "Lecture",
-          "lecturer": "I-zuraidin",
-          "venue": "I-BT2"
-        },
-        {
           "day": "Tuesday",
-          "time_start": "01:00 - 02:00",
-          "time_end": "03:00 - 04:00",
+          "time_start": "02:00",
           "duration": 2,
           "section": "S6 A",
           "type": "Lab/Amali",
           "lecturer": "I-tajudin",
           "venue": "I-MTW-ARAS 3"
+        }
+      ],
+      "S13": [
+        {
+          "day": "Tuesday",
+          "time_start": "04:00",
+          "duration": 2,
+          "section": "S13 A",
+          "type": "Lab/Amali",
+          "lecturer": "I-zuraidin",
+          "venue": "Unknown"
+        },
+        {
+          "day": "Wednesday",
+          "time_start": "10:00",
+          "duration": 2,
+          "section": "S13 K",
+          "type": "Lecture",
+          "lecturer": "I-zuraidin",
+          "venue": "I-BT2"
         }
       ]
     },
@@ -4720,20 +3398,9 @@ const COURSES = {
     "sections": {
       "S5": [
         {
-          "day": "Wednesday",
-          "time_start": "01:00 - 02:00",
-          "time_end": "04:00 - 05:00",
-          "duration": 3,
-          "section": "S6 K",
-          "type": "Lecture",
-          "lecturer": "I-nayef",
-          "venue": "I-FSKTM-BS1"
-        },
-        {
           "day": "Monday",
-          "time_start": "01:00 - 02:00",
-          "time_end": "04:00 - 05:00",
-          "duration": 3,
+          "time_start": "02:00",
+          "duration": 2,
           "section": "S5 A",
           "type": "Lab/Amali",
           "lecturer": "I-nayef",
@@ -4743,23 +3410,21 @@ const COURSES = {
       "S6": [
         {
           "day": "Wednesday",
-          "time_start": "01:00 - 02:00",
-          "time_end": "04:00 - 05:00",
-          "duration": 3,
+          "time_start": "02:00",
+          "duration": 2,
           "section": "S6 K",
           "type": "Lecture",
           "lecturer": "I-nayef",
-          "venue": "I-FSKTM-BS1"
+          "venue": "Unknown"
         },
         {
           "day": "Thursday",
-          "time_start": "08:00 - 09:00",
-          "time_end": "11:00 - 12:00",
-          "duration": 3,
+          "time_start": "08:00",
+          "duration": 2,
           "section": "S6 A",
           "type": "Lab/Amali",
           "lecturer": "I-nayef",
-          "venue": "I-MPI-ARAS"
+          "venue": "Unknown"
         }
       ]
     },
@@ -4781,9 +3446,8 @@ const COURSES = {
       "S1": [
         {
           "day": "Tuesday",
-          "time_start": "12:00 - 01:00",
-          "time_end": "03:00 - 04:00",
-          "duration": 3,
+          "time_start": "02:00",
+          "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
           "lecturer": "I-samad",
@@ -4799,9 +3463,8 @@ const COURSES = {
       "S1": [
         {
           "day": "Friday",
-          "time_start": "09:00 - 10:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 3,
+          "time_start": "09:00",
+          "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
           "lecturer": "I-rozaida",
@@ -4822,9 +3485,8 @@ const COURSES = {
       "S1": [
         {
           "day": "Tuesday",
-          "time_start": "09:00 - 10:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 3,
+          "time_start": "09:00",
+          "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
           "lecturer": "I-ruhaya",
@@ -4840,9 +3502,8 @@ const COURSES = {
       "S1": [
         {
           "day": "Monday",
-          "time_start": "12:00 - 01:00",
-          "time_end": "03:00 - 04:00",
-          "duration": 3,
+          "time_start": "02:00",
+          "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
           "lecturer": "I-shamsulm",
@@ -4858,9 +3519,8 @@ const COURSES = {
       "S1": [
         {
           "day": "Wednesday",
-          "time_start": "09:00 - 10:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 3,
+          "time_start": "09:00",
+          "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
           "lecturer": "I-noraini",
@@ -4881,9 +3541,8 @@ const COURSES = {
       "S1": [
         {
           "day": "Thursday",
-          "time_start": "09:00 - 10:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 3,
+          "time_start": "09:00",
+          "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
           "lecturer": "I-nurziadah",
@@ -4899,9 +3558,8 @@ const COURSES = {
       "S1": [
         {
           "day": "Thursday",
-          "time_start": "12:00 - 01:00",
-          "time_end": "03:00 - 04:00",
-          "duration": 3,
+          "time_start": "02:00",
+          "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
           "lecturer": "I-malik",
@@ -4912,14 +3570,13 @@ const COURSES = {
     "hasMultipleSections": false
   },
   "MIC10103": {
-    "name": "Information Technology Governance",
+    "name": "INFORMATION TECHNOLOGY GOVERNANCE",
     "sections": {
       "S1": [
         {
           "day": "Thursday",
-          "time_start": "09:00 - 10:00",
-          "time_end": "12:00 - 01:00",
-          "duration": 3,
+          "time_start": "09:00",
+          "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
           "lecturer": "I-norasri",
@@ -4930,14 +3587,13 @@ const COURSES = {
     "hasMultipleSections": false
   },
   "MIC10203": {
-    "name": "ICT Strategic Planning",
+    "name": "ICT STRATEGIC PLANNING",
     "sections": {
       "S1": [
         {
           "day": "Wednesday",
-          "time_start": "12:00 - 01:00",
-          "time_end": "03:00 - 04:00",
-          "duration": 3,
+          "time_start": "02:00",
+          "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
           "lecturer": "I-muhaini",
@@ -4948,13 +3604,12 @@ const COURSES = {
     "hasMultipleSections": false
   },
   "MIC10303": {
-    "name": "Applied Data Visualization",
+    "name": "APPLIED DATA VISUALIZATION",
     "sections": {
       "S1": [
         {
           "day": "Wednesday",
-          "time_start": "10:00 - 11:00",
-          "time_end": "12:00 - 01:00",
+          "time_start": "10:00",
           "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
@@ -4966,14 +3621,13 @@ const COURSES = {
     "hasMultipleSections": false
   },
   "MIC10403": {
-    "name": "Information Security Management",
+    "name": "INFORMATION SECURITY MANAGEMENT",
     "sections": {
       "S1": [
         {
           "day": "Thursday",
-          "time_start": "12:00 - 01:00",
-          "time_end": "03:00 - 04:00",
-          "duration": 3,
+          "time_start": "02:00",
+          "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
           "lecturer": "I-sfadzlun",
@@ -4984,14 +3638,13 @@ const COURSES = {
     "hasMultipleSections": false
   },
   "MIC10503": {
-    "name": "Business Process Reengineering",
+    "name": "BUSINESS PROCESS REENGINEERING",
     "sections": {
       "S1": [
         {
           "day": "Tuesday",
-          "time_start": "12:00 - 01:00",
-          "time_end": "03:00 - 04:00",
-          "duration": 3,
+          "time_start": "02:00",
+          "duration": 2,
           "section": "S1 K",
           "type": "Lecture",
           "lecturer": "I-nrliyana",
