@@ -3,16 +3,28 @@
    ═══════════════════════════════════════════════ */
 
 const TIME_SLOTS = [
-  '08:00 - 09:00','09:00 - 10:00','10:00 - 11:00','11:00 - 12:00',
+  '08:00 - 09:00', '09:00 - 10:00', '10:00 - 11:00', '11:00 - 12:00',
   '12:00 - 01:00',
-  '01:00 - 02:00','02:00 - 03:00','03:00 - 04:00','04:00 - 05:00',
-  '05:00 - 06:00','06:00 - 07:00','07:00 - 08:00',
-  '08:00 - 09:00 (eve)','09:00 - 10:00 (eve)','10:00 - 11:00 (eve)',
+  '01:00 - 02:00', '02:00 - 03:00', '03:00 - 04:00', '04:00 - 05:00',
+  '05:00 - 06:00', '06:00 - 07:00', '07:00 - 08:00',
+  '08:00 - 09:00 (eve)', '09:00 - 10:00 (eve)', '10:00 - 11:00 (eve)',
 ];
-const DAYS      = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
-const COLORS    = ['#4f8ef7','#10b981','#f59e0b','#f05252','#8b5cf6','#ec4899','#14b8a6','#f97316','#6366f1','#22c55e','#fbbf24','#a78bfa'];
+const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+const COLORS = ['#4f8ef7', '#10b981', '#f59e0b', '#f05252', '#8b5cf6', '#ec4899', '#14b8a6', '#f97316', '#6366f1', '#22c55e', '#fbbf24', '#a78bfa'];
 
-let selected = {}, colorMap = {}, colorIdx = 0, filtered = [];
+// Color palette options for custom picker (20 distinct colors)
+const COLOR_PALETTE = [
+  '#4f8ef7', '#7c6dfa', '#6366f1', '#8b5cf6', '#a78bfa',
+  '#ec4899', '#f05252', '#f97316', '#f59e0b', '#fbbf24',
+  '#10b981', '#14b8a6', '#22c55e', '#84cc16', '#06b6d4',
+  '#e879f9', '#fb7185', '#34d399', '#60a5fa', '#c084fc'
+];
+
+let selected = {}, colorMap = {}, customColors = {}, colorIdx = 0, filtered = [];
+// 'table' | 'cards'  — auto-set per breakpoint, user can override
+let viewMode = (window.innerWidth <= 768) ? 'cards' : 'table';
+// 'days-top' | 'days-left'
+let layoutOrientation = localStorage.getItem('utm-tg-orientation') || 'days-top';
 
 /* ════ i18n & THEME ════ */
 const DICT = {
@@ -23,10 +35,10 @@ const DICT = {
     searchPh: "Search code or name...",
     subjectSection: "Subject & Section",
     credit: "credits",
-    resetBtn: "🔄 Reset Selections",
+    resetBtn: "Reset Selections",
     timetableTitle: "Timetable",
     hari: "Day",
-    days: { Monday:'Monday', Tuesday:'Tuesday', Wednesday:'Wednesday', Thursday:'Thursday', Friday:'Friday' },
+    days: { Monday: 'Monday', Tuesday: 'Tuesday', Wednesday: 'Wednesday', Thursday: 'Thursday', Friday: 'Friday' },
     stats: { subj: "Subjects", cred: "Total Credits", lec: "Lecture (L)", lab: "Lab (P)", conf: "Conflicts" },
     legendCode: "Subject:",
     legendNight: "★=Night",
@@ -40,10 +52,10 @@ const DICT = {
     searchPh: "Cari kod atau nama...",
     subjectSection: "Subjek & Section",
     credit: "kredit",
-    resetBtn: "🔄 Set Semula",
+    resetBtn: "Set Semula",
     timetableTitle: "Jadual Waktu",
     hari: "Hari",
-    days: { Monday:'Isnin', Tuesday:'Selasa', Wednesday:'Rabu', Thursday:'Khamis', Friday:'Jumaat' },
+    days: { Monday: 'Isnin', Tuesday: 'Selasa', Wednesday: 'Rabu', Thursday: 'Khamis', Friday: 'Jumaat' },
     stats: { subj: "Subjek", cred: "Jumlah Kredit", lec: "Kuliah (K)", lab: "Amali (A)", conf: "Konflik" },
     legendCode: "Subjek:",
     legendNight: "★=Malam",
@@ -64,10 +76,10 @@ function applyLang() {
   });
   const btn = document.getElementById('btn-lang');
   if (btn) btn.textContent = currentLang === 'ms' ? 'EN' : 'MS';
-  
+
   if (filtered.length) {
     renderList(filtered);
-    renderSelection();
+    renderSelArea();
     renderTimetable();
   }
 }
@@ -97,9 +109,57 @@ function toggleTheme() {
 
 initTheme();
 
+/* ════ VIEW MODE (table / card toggle) ════ */
+function setViewMode(mode) {
+  viewMode = mode;
+  // Sync toggle button visual state
+  document.querySelectorAll('.btn-view-toggle[data-view]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.view === mode);
+    btn.textContent = mode === 'table' ? '≡ Table' : '⊞ Cards';
+  });
+  renderTimetable();
+}
+
+/* ════ ORIENTATION (days-top / days-left) ════ */
+function setOrientation(orient) {
+  layoutOrientation = orient;
+  localStorage.setItem('utm-tg-orientation', orient);
+  const btn = document.getElementById('btn-orient');
+  if (btn) {
+    btn.innerHTML = orient === 'days-top'
+      ? (currentLang === 'ms' ? '<span style="font-size:12px;margin-right:4px">▤</span> Hari Kiri' : '<span style="font-size:12px;margin-right:4px">▤</span> Days Left')
+      : (currentLang === 'ms' ? '<span style="font-size:12px;margin-right:4px">▦</span> Hari Atas' : '<span style="font-size:12px;margin-right:4px">▦</span> Days Top');
+    btn.title = orient === 'days-top'
+      ? (currentLang === 'ms' ? 'Tukar: Hari di kiri, Masa di atas' : 'Switch: Days on left, Time on top')
+      : (currentLang === 'ms' ? 'Tukar: Hari di atas, Masa di kiri' : 'Switch: Days on top, Time on left');
+  }
+  renderTimetable();
+}
+
+function toggleOrientation() {
+  setOrientation(layoutOrientation === 'days-top' ? 'days-left' : 'days-top');
+}
+
+// Auto-switch when viewport crosses the 768px threshold
+let _lastBreakpoint = window.innerWidth <= 768 ? 'mobile' : 'desktop';
+window.addEventListener('resize', () => {
+  const nowMobile = window.innerWidth <= 768;
+  const bp = nowMobile ? 'mobile' : 'desktop';
+  if (bp !== _lastBreakpoint) {
+    _lastBreakpoint = bp;
+    viewMode = nowMobile ? 'cards' : 'table';
+    document.querySelectorAll('.btn-view-toggle[data-view]').forEach(btn => {
+      btn.textContent = viewMode === 'table' ? '≡ Table' : '⊞ Cards';
+    });
+    renderTimetable();
+  }
+});
+
+
 /* ════ INIT ════ */
 function init() {
   applyLang();
+  setOrientation(layoutOrientation);
   filtered = Object.keys(COURSES).sort();
   renderList(filtered);
   document.getElementById('cnt-all').textContent = filtered.length;
@@ -120,15 +180,15 @@ function renderList(codes) {
   const el = document.getElementById('clist');
   el.innerHTML = '';
   const sorted = [...codes].sort((a, b) => {
-    const aH = Object.keys(COURSES[a].sections||{}).length > 0;
-    const bH = Object.keys(COURSES[b].sections||{}).length > 0;
+    const aH = Object.keys(COURSES[a].sections || {}).length > 0;
+    const bH = Object.keys(COURSES[b].sections || {}).length > 0;
     if (aH && !bH) return -1; if (!aH && bH) return 1;
     return a.localeCompare(b);
   });
   let divShown = false;
   sorted.forEach(code => {
     const c = COURSES[code];
-    const secCount = Object.keys(c.sections||{}).length;
+    const secCount = Object.keys(c.sections || {}).length;
     const isSel = code in selected, noSec = secCount === 0;
     if (noSec && !divShown) {
       divShown = true;
@@ -137,26 +197,90 @@ function renderList(codes) {
       el.appendChild(d);
     }
     const item = document.createElement('div');
-    item.className = `citem${isSel?' sel':''}${noSec?' no-sec':''}`;
-    item.innerHTML = `<div class="cbox"></div><div class="cinfo"><div class="ccode">${code}</div><div class="cname">${c.name}</div></div><div class="csec-count">${noSec?'—':secCount>1?secCount+' sec':'1 sec'}</div>`;
+    item.className = `citem${isSel ? ' sel' : ''}${noSec ? ' no-sec' : ''}`;
+    item.innerHTML = `<div class="cbox"></div><div class="cinfo"><div class="ccode">${code}</div><div class="cname">${c.name}</div></div><div class="csec-count">${noSec ? '—' : secCount > 1 ? secCount + ' sec' : '1 sec'}</div>`;
     if (!noSec) item.onclick = () => toggleCourse(code);
     el.appendChild(item);
   });
 }
 
 function toggleCourse(code) {
-  if (code in selected) { delete selected[code]; delete colorMap[code]; }
-  else {
-    const secs = Object.keys(COURSES[code].sections||{});
-    selected[code] = secs[0]||null;
-    colorMap[code] = colorIdx % COLORS.length; colorIdx++;
+  if (code in selected) {
+    delete selected[code]; delete colorMap[code]; delete customColors[code];
+  } else {
+    const secs = Object.keys(COURSES[code].sections || {});
+    selected[code] = secs[0] || null;
+    colorMap[code] = colorIdx % COLORS.length;
+    customColors[code] = COLORS[colorMap[code]];
+    colorIdx++;
   }
   renderList(filtered); renderSelArea(); renderTimetable();
 }
 
 function removeSelected(code) {
-  delete selected[code]; delete colorMap[code];
+  delete selected[code]; delete colorMap[code]; delete customColors[code];
   renderList(filtered); renderSelArea(); renderTimetable();
+}
+
+/* ════ CUSTOM COLOR PICKER ════ */
+function getSubjectColor(code) {
+  return customColors[code] || COLORS[colorMap[code]] || COLORS[0];
+}
+
+function openColorPicker(code) {
+  // Remove any existing picker
+  document.querySelectorAll('.color-picker-popup').forEach(p => p.remove());
+
+  const usedColors = new Set(
+    Object.keys(customColors).filter(k => k !== code).map(k => customColors[k])
+  );
+
+  const popup = document.createElement('div');
+  popup.className = 'color-picker-popup';
+  popup.innerHTML = `
+    <div class="cp-title">${currentLang === 'ms' ? 'Pilih Warna' : 'Pick Color'} <span class="cp-code">${code}</span></div>
+    <div class="cp-grid">
+      ${COLOR_PALETTE.map(c => {
+    const taken = usedColors.has(c);
+    const active = customColors[code] === c;
+    return `<div class="cp-swatch${active ? ' active' : ''}${taken ? ' taken' : ''}"
+          style="background:${c}"
+          title="${taken ? (currentLang === 'ms' ? 'Warna digunakan subjek lain' : 'Used by another subject') : c}"
+          onclick="${taken ? '' : `pickColor('${code}','${c}')`}">
+          ${active ? '<span class="cp-check">✓</span>' : ''}
+          ${taken ? '<span class="cp-x">✕</span>' : ''}
+        </div>`;
+  }).join('')}
+    </div>`;
+
+  // Position near the swatch button
+  const btn = document.querySelector(`.color-swatch-btn[data-code="${code}"]`);
+  if (btn) {
+    const rect = btn.getBoundingClientRect();
+    popup.style.position = 'fixed';
+    popup.style.top = (rect.bottom + 6) + 'px';
+    popup.style.left = Math.min(rect.left, window.innerWidth - 210) + 'px';
+  }
+
+  document.body.appendChild(popup);
+
+  // Close on outside click
+  setTimeout(() => {
+    document.addEventListener('click', function handler(e) {
+      if (!popup.contains(e.target) && !e.target.classList.contains('color-swatch-btn')) {
+        popup.remove();
+        document.removeEventListener('click', handler);
+      }
+    });
+  }, 10);
+}
+
+function pickColor(code, color) {
+  customColors[code] = color;
+  // Update colorMap to point to a matching index (for legacy .c0/.c1 slot classes, we override inline)
+  document.querySelectorAll('.color-picker-popup').forEach(p => p.remove());
+  renderSelArea();
+  renderTimetable();
 }
 
 /* ════ SELECTION AREA ════ */
@@ -179,21 +303,25 @@ function renderSelArea() {
   }
   area.innerHTML = '';
   codes.forEach(code => {
-    const c = COURSES[code], secs = Object.keys(c.sections||{});
-    const chosen = selected[code], col = COLORS[colorMap[code]];
+    const c = COURSES[code], secs = Object.keys(c.sections || {});
+    const chosen = selected[code], col = getSubjectColor(code);
     const credits = getCredits(code);
     const pillsHTML = secs.map(s => {
-      const isActive = chosen===s, hasConflict = isConflictSection(code, s);
+      const isActive = chosen === s, hasConflict = isConflictSection(code, s);
       let style = '';
       if (isActive && !hasConflict) style = ` style="background:${col}; border-color:${col}; color:#fff; font-weight:600;"`;
-      return `<div class="sec-pill${isActive?' active':''}${hasConflict?' conflict':''}"${style} onclick="pickSection('${code}','${s}')">${s}${hasConflict&&!isActive?' ⚠':isActive&&hasConflict?' ⚠':''}</div>`;
+      return `<div class="sec-pill${isActive ? ' active' : ''}${hasConflict ? ' conflict' : ''}"${style} onclick="pickSection('${code}','${s}')">${s}${hasConflict && !isActive ? ' ⚠' : isActive && hasConflict ? ' ⚠' : ''}</div>`;
     }).join('');
     const block = document.createElement('div');
     block.className = 'sel-course-block';
     block.style.borderLeft = `3px solid ${col}`; block.style.paddingLeft = '14px';
+    const colorLabel = currentLang === 'ms' ? 'Warna' : 'Color';
     block.innerHTML = `
       <div class="sel-top">
-        <span class="sel-code" style="color:${col}">${code}</span>
+        <span style="display:flex;align-items:center;gap:7px">
+          <button class="color-swatch-btn" data-code="${code}" onclick="openColorPicker('${code}')" title="${colorLabel}" style="background:${col};border-color:${col}"></button>
+          <span class="sel-code" style="color:${col}">${code}</span>
+        </span>
         <span style="display:flex;align-items:center;gap:8px">
           <span class="credit-badge">${credits} kredit</span>
           <span class="sel-remove" onclick="removeSelected('${code}')">×</span>
@@ -203,7 +331,7 @@ function renderSelArea() {
       <div class="sec-pills">${pillsHTML}</div>`;
     area.appendChild(block);
   });
-  
+
   // Render sub-panel conflict hint
   const panelHtml = document.getElementById('sel-panel');
   const foot = document.getElementById('sidebar-foot');
@@ -220,19 +348,62 @@ function renderSelArea() {
   }
 }
 
-/* ════ RESET ════ */
+/* ════ RESET MODAL ════ */
 function resetAll() {
-  const t = currentLang === 'ms' ? 'Anda pasti mahu set semula jadual?' : 'Are you sure you want to reset your timetable?';
-  if (!confirm(t)) return;
-  selected = {};
-  colorMap = {};
+  const isMalay = currentLang === 'ms';
+  const title = isMalay ? 'Set Semula Jadual?' : 'Reset Timetable?';
+  const desc = isMalay
+    ? 'Semua subjek dan section yang dipilih akan dipadam. Tindakan ini tidak boleh dibatalkan.'
+    : 'All selected subjects and sections will be cleared. This action cannot be undone.';
+  const cancelLbl = isMalay ? 'Batal' : 'Cancel';
+  const confirmLbl = isMalay ? 'Set Semula' : 'Reset';
+
+  let overlay = document.getElementById('reset-modal');
+  if (!overlay) {
+    overlay = document.createElement('div');
+    overlay.className = 'modal-overlay';
+    overlay.id = 'reset-modal';
+    overlay.innerHTML = `
+      <div class="modal-box" role="dialog" aria-modal="true">
+        <div class="modal-icon">🗑</div>
+        <div class="modal-title"   id="modal-title"></div>
+        <div class="modal-desc"    id="modal-desc"></div>
+        <div class="modal-actions">
+          <button class="modal-btn cancel"  id="modal-cancel"></button>
+          <button class="modal-btn confirm" id="modal-confirm"></button>
+        </div>
+      </div>`;
+    overlay.addEventListener('click', e => { if (e.target === overlay) closeResetModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeResetModal(); });
+    document.body.appendChild(overlay);
+  }
+
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-desc').textContent = desc;
+  document.getElementById('modal-cancel').textContent = cancelLbl;
+  document.getElementById('modal-confirm').textContent = confirmLbl;
+
+  document.getElementById('modal-cancel').onclick = closeResetModal;
+  document.getElementById('modal-confirm').onclick = () => { closeResetModal(); doReset(); };
+
+  requestAnimationFrame(() => overlay.classList.add('open'));
+  document.getElementById('modal-cancel').focus();
+}
+
+function closeResetModal() {
+  const overlay = document.getElementById('reset-modal');
+  if (overlay) overlay.classList.remove('open');
+}
+
+function doReset() {
+  for (let key in selected) delete selected[key];
+  for (let key in colorMap) delete colorMap[key];
+  for (let key in customColors) delete customColors[key];
   colorIdx = 0;
-  
   const srch = document.getElementById('srch');
   if (srch) srch.value = '';
   filterList();
-  
-  renderSelection();
+  renderSelArea();
   renderTimetable();
 }
 
@@ -242,18 +413,18 @@ function getOccupiedSlots(slot) {
   const startTime = (slot.time_start || '').replace('.', ':');
   const startIdx = TIME_SLOTS.findIndex(t => t.startsWith(startTime));
   if (startIdx === -1) return keys;
-  for (let i = 0; i < (slot.duration||1); i++) {
-    if (startIdx+i < TIME_SLOTS.length) keys.push(`${slot.day}|${startIdx+i}`);
+  for (let i = 0; i < (slot.duration || 1); i++) {
+    if (startIdx + i < TIME_SLOTS.length) keys.push(`${slot.day}|${startIdx + i}`);
   }
   return keys;
 }
 
 function isConflictSection(targetCode, targetSec) {
-  const targetSlots = COURSES[targetCode].sections[targetSec]||[];
+  const targetSlots = COURSES[targetCode].sections[targetSec] || [];
   const targetKeys = new Set(targetSlots.flatMap(s => getOccupiedSlots(s)));
   for (const [code, sec] of Object.entries(selected)) {
     if (code === targetCode) continue;
-    for (const slot of (COURSES[code].sections[sec]||[])) {
+    for (const slot of (COURSES[code].sections[sec] || [])) {
       for (const k of getOccupiedSlots(slot)) { if (targetKeys.has(k)) return true; }
     }
   }
@@ -263,7 +434,7 @@ function isConflictSection(targetCode, targetSec) {
 function checkConflicts() {
   const timeMap = {}, conflicts = [];
   for (const [code, sec] of Object.entries(selected)) {
-    (COURSES[code].sections[sec]||[]).forEach(slot => {
+    (COURSES[code].sections[sec] || []).forEach(slot => {
       getOccupiedSlots(slot).forEach(key => {
         if (!timeMap[key]) timeMap[key] = [];
         timeMap[key].push(code);
@@ -274,7 +445,7 @@ function checkConflicts() {
   for (const [key, codes] of Object.entries(timeMap)) {
     if (codes.length > 1) {
       const uniq = [...new Set(codes)];
-      const msg = `${DAY_MS[key.split('|')[0]]} ${TIME_SLOTS[+key.split('|')[1]]}: ${uniq.join(' & ')}`;
+      const msg = `${DICT[currentLang].days[key.split('|')[0]]} ${TIME_SLOTS[+key.split('|')[1]]}: ${uniq.join(' & ')}`;
       if (!seen.has(msg)) { seen.add(msg); conflicts.push(msg); }
     }
   }
@@ -294,20 +465,20 @@ function renderTimetable() {
   const conflicts = checkConflicts();
   document.getElementById('tt-title').textContent = `Jadual — ${Object.keys(selected).length} Subjek`;
   const strip = document.getElementById('conflict-strip');
-  if (conflicts.length) { strip.style.display='block'; strip.innerHTML=`⚠ <strong>Konflik Masa:</strong> ${conflicts.join(' · ')}`; }
+  if (conflicts.length) { strip.style.display = 'block'; strip.innerHTML = `⚠ <strong>Konflik Masa:</strong> ${conflicts.join(' · ')}`; }
   else strip.style.display = 'none';
 
   // Build grid
   const grid = {};
-  DAYS.forEach(d => { grid[d]={}; TIME_SLOTS.forEach((_,i)=>{ grid[d][i]=null; }); });
+  DAYS.forEach(d => { grid[d] = {}; TIME_SLOTS.forEach((_, i) => { grid[d][i] = null; }); });
 
   for (const [code, sec] of Object.entries(selected)) {
-    (COURSES[code].sections[sec]||[]).forEach(slot => {
+    (COURSES[code].sections[sec] || []).forEach(slot => {
       const startTime = (slot.time_start || '').replace('.', ':');
       const si = TIME_SLOTS.findIndex(t => t.startsWith(startTime));
       if (si === -1) return;
-      const dur = slot.duration||1;
-      
+      const dur = slot.duration || 1;
+
       let endTime = "Unknown";
       const endSi = si + dur - 1;
       if (endSi >= 0 && endSi < TIME_SLOTS.length) {
@@ -321,71 +492,167 @@ function renderTimetable() {
         grid[slot.day][si].push({ code, sec, ...slot, time_end: endTime, ci: colorMap[code], colspan: 1 });
       }
       for (let i = 1; i < dur; i++) {
-        if (si+i < TIME_SLOTS.length && grid[slot.day][si+i] === null)
-          grid[slot.day][si+i] = 'skip';
+        if (si + i < TIME_SLOTS.length && grid[slot.day][si + i] === null)
+          grid[slot.day][si + i] = 'skip';
       }
     });
   }
 
-  let lectures=0, labs=0;
+  let lectures = 0, labs = 0;
   for (const [code, sec] of Object.entries(selected)) {
-    (COURSES[code].sections[sec]||[]).forEach(s => {
-      if (s.type==='Lecture') lectures++; else if (s.type==='Lab/Amali') labs++;
+    (COURSES[code].sections[sec] || []).forEach(s => {
+      if (s.type === 'Lecture') lectures++; else if (s.type === 'Lab/Amali') labs++;
     });
   }
 
-  body.innerHTML = buildTableHTML(grid) + buildStatsHTML(lectures, labs, conflicts.length) + buildLegendHTML();
+  if (viewMode === 'cards') {
+    body.innerHTML = buildCardsHTML(grid) + buildStatsHTML(lectures, labs, conflicts.length) + buildLegendHTML();
+  } else {
+    body.innerHTML = buildTableHTML(grid) + buildStatsHTML(lectures, labs, conflicts.length) + buildLegendHTML();
+  }
 }
 
 function buildTableHTML(grid) {
   const t = DICT[currentLang];
-  let html = `<div class="tt-scroll"><table class="tt-table"><thead><tr><th class="day-th" data-i18n="hari">Hari</th>`;
-  TIME_SLOTS.forEach((t, i) => {
-    const parts = t.replace(' (eve)','★').split(' - ');
-    const line1 = parts[0] || '';
-    const line2 = parts[1] || '';
-    const label = `<div style="line-height:1.2">${line1}<br><span style="opacity:0.6;font-size:8px">${line2}</span></div>`;
+  if (layoutOrientation === 'days-left') {
+    return buildTableDaysLeft(grid, t);
+  }
+  return buildTableDaysTop(grid, t);
+}
+
+function buildTableDaysTop(grid, t) {
+  // Original layout: days as rows, time as columns
+  let html = `<div class="tt-scroll"><table class="tt-table"><thead><tr><th class="day-th">${t.hari}</th>`;
+  TIME_SLOTS.forEach((ts) => {
+    const parts = ts.replace(' (eve)', '★').split(' - ');
+    const label = `<div style="line-height:1.2">${parts[0]}<br><span style="opacity:0.6;font-size:8px">${parts[1] || ''}</span></div>`;
     html += `<th>${label}</th>`;
   });
   html += `</tr></thead><tbody>`;
   DAYS.forEach(day => {
     html += `<tr><td class="day-td">${t.days[day]}</td>`;
     TIME_SLOTS.forEach((time, i) => {
-      const cell = grid[day][i];
-      if (cell === 'skip') return;
-      if (cell === null) { html += `<td></td>`; return; }
-      if (Array.isArray(cell)) {
-        const h = Math.floor(54/cell.length);
-        let inner = cell.map((e,idx) => `<div class="conflict-inner" style="height:${h}px;top:${idx*(h+2)+2}px"><div class="slot-code">⚠ ${e.code}</div><div style="font-size:8px;opacity:.7">${typeLabel(e.type)}·${e.sec}</div></div>`).join('');
-        html += `<td class="conflict-cell">${inner}</td>`; return;
-      }
-      const e = cell, ts = typeLabel(e.type);
-      const venue = (e.venue||'').replace('I-','').substring(0,16);
-      const cs = e.colspan>1 ? ` colspan="${e.colspan}"` : '';
-      
-      let durLabel = '';
-      if (e.duration > 1) {
-        let tStart = e.time_start || '';
-        let tEnd = e.time_end || '';
-        durLabel = `<div class="slot-dur">${format12Hour(tStart)} - ${format12Hour(tEnd)}</div>`;
-      }
-      
-      html += `<td${cs}><div class="slot c${e.ci} type-${ts}" title="${e.code} ${e.sec}&#10;${e.type}&#10;${e.day} ${e.time_start}–${e.time_end||''}&#10;${e.venue}&#10;${e.lecturer}">
-        <div class="slot-code">${e.code}</div>
-        <div class="slot-meta">${e.sec} <span class="slot-type-badge">${ts}</span></div>
-        ${venue?`<div class="slot-venue">${venue}</div>`:''}
-        ${durLabel}
-      </div></td>`;
+      html += renderTableCell(grid[day][i]);
     });
     html += `</tr>`;
   });
   return html + `</tbody></table></div>`;
 }
 
+function buildTableDaysLeft(grid, t) {
+  // Transposed: time as rows, days as columns
+  let html = `<div class="tt-scroll"><table class="tt-table tt-table-dl"><thead><tr><th class="day-th time-th">${currentLang === 'ms' ? 'Masa' : 'Time'}</th>`;
+  DAYS.forEach(day => {
+    html += `<th class="day-col-th">${t.days[day]}</th>`;
+  });
+  html += `</tr></thead><tbody>`;
+  TIME_SLOTS.forEach((ts, i) => {
+    const parts = ts.replace(' (eve)', '★').split(' - ');
+    const timeLabel = `<div style="line-height:1.3;text-align:right">${parts[0]}<br><span style="opacity:0.6;font-size:8px">${parts[1] || ''}</span></div>`;
+    html += `<tr><td class="day-td time-td">${timeLabel}</td>`;
+    DAYS.forEach(day => {
+      html += renderTableCell(grid[day][i]);
+    });
+    html += `</tr>`;
+  });
+  return html + `</tbody></table></div>`;
+}
+
+function renderTableCell(cell) {
+  if (cell === 'skip') return '';
+  if (cell === null) return `<td></td>`;
+  if (Array.isArray(cell)) {
+    const h = Math.floor(54 / cell.length);
+    let inner = cell.map((e, idx) => {
+      const col = getSubjectColor(e.code);
+      let tStart = e.time_start || '', tEnd = e.time_end || '';
+      let confDurLabel = `<div class="slot-dur desktop-hide" style="font-size:7px;margin-top:1px">${format12Hour(tStart)} - ${format12Hour(tEnd)}</div>`;
+      return `<div class="conflict-inner" style="height:${h}px;top:${idx * (h + 2) + 2}px;border-color:${col}40;background:${col}18"><div class="slot-code" style="color:${col}">⚠ ${e.code}</div><div style="font-size:8px;opacity:.7">${typeLabel(e.type)}·${e.sec}</div>${confDurLabel}</div>`;
+    }).join('');
+    return `<td class="conflict-cell">${inner}</td>`;
+  }
+  const e = cell, ts = typeLabel(e.type);
+  const col = getSubjectColor(e.code);
+  const venue = (e.venue || '').replace('I-', '').substring(0, 16);
+  const cs = e.colspan > 1 ? ` colspan="${e.colspan}"` : '';
+  let tStart = e.time_start || '', tEnd = e.time_end || '';
+  let durLabel = e.duration > 1
+    ? `<div class="slot-dur">${format12Hour(tStart)} - ${format12Hour(tEnd)}</div>`
+    : `<div class="slot-dur desktop-hide">${format12Hour(tStart)} - ${format12Hour(tEnd)}</div>`;
+  return `<td${cs}><div class="slot type-${ts}" style="background:${col}22;border-left:3px solid ${col};color:${col}" title="${e.code} ${e.sec}&#10;${e.type}&#10;${e.day} ${e.time_start}–${e.time_end || ''}&#10;${e.venue}&#10;${e.lecturer}">
+    <div class="slot-code">${e.code}</div>
+    <div class="slot-meta">${e.sec} <span class="slot-type-badge" style="background:${col}33">${ts}</span></div>
+    ${venue ? `<div class="slot-venue">${venue}</div>` : ''}
+    ${durLabel}
+  </div></td>`;
+}
+
+/* ════ CARD VIEW (mobile / tablet) ════ */
+function buildCardsHTML(grid) {
+  const t = DICT[currentLang];
+  const DAY_COLORS = ['#4f8ef7', '#10b981', '#f59e0b', '#f05252', '#8b5cf6'];
+  let html = '<div class="cards-view">';
+
+  DAYS.forEach((day, di) => {
+    // Collect all non-null, non-skip cells for this day
+    const entries = [];
+    TIME_SLOTS.forEach((timeLabel, i) => {
+      const cell = grid[day][i];
+      if (!cell || cell === 'skip') return;
+      if (Array.isArray(cell)) {
+        // Conflict: multiple entries in the same slot
+        cell.forEach(e => entries.push({ ...e, timeIdx: i, timeLabel, isConflict: true }));
+      } else {
+        entries.push({ ...cell, timeIdx: i, timeLabel, isConflict: false });
+      }
+    });
+
+    html += `<div class="day-section">
+      <div class="day-section-hdr">
+        <span class="day-pip" style="background:${DAY_COLORS[di]}"></span>
+        <span class="day-label">${t.days[day]}</span>
+      </div>`;
+
+    if (entries.length === 0) {
+      html += `<div class="day-empty">—</div>`;
+    } else {
+      html += `<div class="day-slots">`;
+      entries.forEach(e => {
+        const col = getSubjectColor(e.code);
+        const ts = typeLabel(e.type);
+        const name = (COURSES[e.code] && COURSES[e.code].name) ? COURSES[e.code].name : '';
+        const venue = (e.venue || '').replace('I-', '').trim();
+        const tStart = e.time_start || '';
+        const tEnd = e.time_end || '';
+        const timeStr = format12Hour(tStart) + (tEnd ? ' – ' + format12Hour(tEnd) : '');
+        const typeFull = ts === 'K' ? 'Kuliah' : ts === 'A' ? 'Amali' : ts === 'L' ? 'Lecture' : ts === 'P' ? 'Lab' : 'Tutorial';
+        const confTag = e.isConflict ? `<span class="sc-tag is-conflict">⚠ KONFLIK</span>` : '';
+        const venueTag = venue ? `<span class="sc-tag">${venue.substring(0, 22)}</span>` : '';
+
+        html += `<div class="slot-card" style="border-left-color:${col};background:${col}12">
+          <div class="sc-code" style="color:${col}">${e.code}</div>
+          <div class="sc-time">${timeStr}</div>
+          <div class="sc-name">${name}</div>
+          <div class="sc-tags">
+            <span class="sc-tag">${e.sec}</span>
+            <span class="sc-tag type-${ts}">${typeFull}</span>
+            ${venueTag}
+            ${confTag}
+          </div>
+        </div>`;
+      });
+      html += `</div>`;
+    }
+    html += `</div>`; // .day-section
+  });
+
+  return html + '</div>';
+}
+
 function buildStatsHTML(lectures, labs, conflictCount) {
-  const cc = conflictCount>0?'var(--red)':'var(--green)';
+  const cc = conflictCount > 0 ? 'var(--red)' : 'var(--green)';
   const cr = totalCredits();
-  const crc = cr>20?'var(--red)':cr>=12?'var(--green)':'var(--yellow)';
+  const crc = cr > 20 ? 'var(--red)' : cr >= 12 ? 'var(--green)' : 'var(--yellow)';
   const t = DICT[currentLang].stats;
   return `<div class="stat-row">
     <div class="stat"><div class="stat-n" style="color:var(--accent)">${Object.keys(selected).length}</div><div class="stat-l">${t.subj}</div></div>
@@ -400,21 +667,21 @@ function buildLegendHTML() {
   const t = DICT[currentLang];
   let html = `<div class="legend"><span class="legend-t">${t.legendCode}</span>`;
   Object.keys(selected).forEach(code => {
-    html += `<div class="legend-item"><div class="legend-dot" style="background:${COLORS[colorMap[code]]}"></div>${code} (${selected[code]})</div>`;
+    html += `<div class="legend-item"><div class="legend-dot" style="background:${getSubjectColor(code)}"></div>${code} (${selected[code]})</div>`;
   });
   return html + `<div class="legend-sep"></div><div class="legend-item" style="color:var(--muted)">${t.legendNight}</div><div class="legend-item" style="color:var(--muted)">${t.legendType}</div></div>`;
 }
 
 /* ════ UTILITY ════ */
-function typeLabel(type) { 
+function typeLabel(type) {
   if (currentLang === 'ms') {
-    return type==='Lecture'?'K':type==='Lab/Amali'?'A':'T';
+    return type === 'Lecture' ? 'K' : type === 'Lab/Amali' ? 'A' : 'T';
   } else {
-    return type==='Lecture'?'L':type==='Lab/Amali'?'P':'T';
+    return type === 'Lecture' ? 'L' : type === 'Lab/Amali' ? 'P' : 'T';
   }
 }
-function getCredits(code) { const m=code.match(/(\d{2})$/); return m?parseInt(m[1],10):0; }
-function totalCredits() { return Object.keys(selected).reduce((s,c)=>s+getCredits(c),0); }
+function getCredits(code) { const m = code.match(/(\d{2})$/); return m ? parseInt(m[1], 10) : 0; }
+function totalCredits() { return Object.keys(selected).reduce((s, c) => s + getCredits(c), 0); }
 
 function format12Hour(t) {
   if (!t || t === "Unknown") return t;
@@ -423,11 +690,11 @@ function format12Hour(t) {
   const h = parseInt(parts[0], 10);
   const m = parseInt(parts[1], 10);
   if (isNaN(h) || isNaN(m)) return t;
-  
+
   let isPM = false;
   if (h === 12 || (h >= 1 && h <= 7)) isPM = true;
   if (t.includes('(eve)')) isPM = true;
-  
+
   const ampm = isPM ? 'PM' : 'AM';
   let h12 = h % 12;
   if (h12 === 0) h12 = 12;
