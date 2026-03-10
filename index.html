@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UTM Timetable Generator</title>
+  <title>FSKTM Timetable Generator</title>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -17,10 +17,14 @@
         <div class="brand-icon">🗓</div>
         <div>
           <h1>Timetable Generator</h1>
-          <p>Pilih subjek &amp; section — jadual dijana serta-merta</p>
+          <p data-i18n="subtitle">Pilih subjek &amp; section — jadual dijana serta-merta</p>
         </div>
       </div>
-      <div class="hdr-badge">Sem 2 | Sesi 2025/2026</div>
+      <div class="toggles">
+        <button class="btn-icon" id="btn-lang" onclick="toggleLang()" title="Switch Language">EN</button>
+        <button class="btn-icon" id="btn-theme" onclick="toggleTheme()" title="Toggle Theme">🌙</button>
+      </div>
+      <div class="hdr-badge" data-i18n="semester">Sem 2 | Sesi 2025/2026</div>
     </div>
   </header>
 
@@ -33,12 +37,12 @@
       <!-- Panel 1: Course Picker -->
       <div class="panel">
         <div class="panel-hdr">
-          <span class="panel-title">Senarai Subjek</span>
+          <span class="panel-title" data-i18n="subjectList">Senarai Subjek</span>
           <span class="pill" id="cnt-all">0</span>
         </div>
         <div class="srch-wrap">
           <span class="srch-icon">⌕</span>
-          <input type="text" id="srch" placeholder="Cari kod atau nama..." oninput="filterList()">
+          <input type="text" id="srch" data-i18n-ph="searchPh" placeholder="Cari kod atau nama..." oninput="filterList()">
         </div>
         <div class="clist" id="clist"></div>
       </div>
@@ -46,13 +50,17 @@
       <!-- Panel 2: Selected subjects + section picker -->
       <div class="panel" id="sel-panel" style="display:none">
         <div class="panel-hdr">
-          <span class="panel-title">Subjek &amp; Section</span>
+          <span class="panel-title" data-i18n="subjectSection">Subjek &amp; Section</span>
           <div style="display:flex;align-items:center;gap:8px">
-            <span id="cnt-credits" style="font-size:11px;font-weight:700;color:var(--muted2)">0 kredit</span>
+            <span id="cnt-credits" class="credit-display" style="font-size:11px;font-weight:700;color:var(--muted2)">0</span>
             <span class="pill green" id="cnt-sel">0</span>
           </div>
         </div>
         <div class="sel-area" id="sel-area"></div>
+        <div class="sidebar-foot" id="sidebar-foot">
+          <div class="conflict-hint" id="conflict-hint"></div>
+          <button class="btn-gen" onclick="window.scrollTo({top:0, behavior:'smooth'})"><span data-i18n="generateBtn">✨ Jana Jadual</span></button>
+        </div>
       </div>
 
     </div>
@@ -61,7 +69,7 @@
     <div>
       <div class="tt-wrap">
         <div class="tt-hdr">
-          <div class="tt-title" id="tt-title">Jadual Waktu</div>
+          <div class="tt-title" id="tt-title" data-i18n="timetableTitle">Jadual Waktu</div>
           <div class="tt-actions">
             <button class="btn-sm btn-print" onclick="window.print()">🖨 Print</button>
           </div>
@@ -76,7 +84,7 @@
   <div style="height:60px"></div>
 </div>
 
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="data.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
