@@ -368,11 +368,22 @@ header {
 }
 .conflict-inner .slot-code { color: #fca5a5; font-size: 8px; }
 
+/* ── Credit badge (per subject in sel area) ── */
+.credit-badge {
+  font-size: 10px; font-weight: 600;
+  color: var(--muted2);
+  background: rgba(255,255,255,.06);
+  border: 1px solid var(--border2);
+  border-radius: 5px;
+  padding: 2px 7px;
+  font-family: 'DM Mono', monospace;
+}
+
 /* ════════════════════════════════
    STATS ROW
 ════════════════════════════════ */
 .stat-row {
-  display: grid; grid-template-columns: repeat(4, 1fr);
+  display: grid; grid-template-columns: repeat(5, 1fr);
   border-top: 1px solid var(--border); background: var(--s2);
 }
 .stat          { padding: 14px 18px; text-align: center; border-right: 1px solid var(--border); }
