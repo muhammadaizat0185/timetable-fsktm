@@ -23,7 +23,7 @@ const DICT = {
     searchPh: "Search code or name...",
     subjectSection: "Subject & Section",
     credit: "credits",
-    generateBtn: "✨ Generate Timetable",
+    resetBtn: "🔄 Reset Selections",
     timetableTitle: "Timetable",
     hari: "Day",
     days: { Monday:'Monday', Tuesday:'Tuesday', Wednesday:'Wednesday', Thursday:'Thursday', Friday:'Friday' },
@@ -40,7 +40,7 @@ const DICT = {
     searchPh: "Cari kod atau nama...",
     subjectSection: "Subjek & Section",
     credit: "kredit",
-    generateBtn: "✨ Jana Jadual",
+    resetBtn: "🔄 Set Semula",
     timetableTitle: "Jadual Waktu",
     hari: "Hari",
     days: { Monday:'Isnin', Tuesday:'Selasa', Wednesday:'Rabu', Thursday:'Khamis', Friday:'Jumaat' },
@@ -218,6 +218,22 @@ function renderSelArea() {
       hint.innerHTML = '';
     }
   }
+}
+
+/* ════ RESET ════ */
+function resetAll() {
+  const t = currentLang === 'ms' ? 'Anda pasti mahu set semula jadual?' : 'Are you sure you want to reset your timetable?';
+  if (!confirm(t)) return;
+  selected = {};
+  colorMap = {};
+  colorIdx = 0;
+  
+  const srch = document.getElementById('srch');
+  if (srch) srch.value = '';
+  filterList();
+  
+  renderSelection();
+  renderTimetable();
 }
 
 /* ════ CONFLICT DETECTION ════ */
