@@ -64,30 +64,36 @@
           </div>
           <div class="sel-area" id="sel-area"></div>
           <div class="sidebar-foot" id="sidebar-foot">
-          <div class="conflict-hint" id="conflict-hint"></div>
-          <button class="btn-reset" onclick="resetAll()"><span data-i18n="resetBtn">🔄 Set Semula</span></button>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- ── TIMETABLE (realtime render) ── -->
-    <div>
-      <div class="tt-wrap">
-        <div class="tt-hdr">
-          <div class="tt-title" id="tt-title" data-i18n="timetableTitle">Jadual Waktu</div>
-          <div class="tt-actions">
-            <button class="btn-sm btn-print" onclick="window.print()">🖨 Print</button>
+            <div class="conflict-hint" id="conflict-hint"></div>
+            <button type="button" class="btn-reset" onclick="resetAll()"><span data-i18n="resetBtn">Set
+                Semula</span></button>
           </div>
         </div>
-        <div class="conflict-strip" id="conflict-strip"></div>
-        <div id="tt-body"></div>
-      </div>
-    </div>
 
+      </div>
+
+      <!-- ── TIMETABLE (realtime render) ── -->
+      <div>
+        <div class="tt-wrap">
+          <div class="tt-hdr">
+            <div class="tt-title" id="tt-title" data-i18n="timetableTitle">Jadual Waktu</div>
+            <div class="tt-actions">
+              <button class="btn-view-toggle active" data-view="cards"
+                onclick="setViewMode(this.dataset.view === 'cards' ? 'table' : 'cards'); this.dataset.view = viewMode;"
+                title="Toggle between table and card view">⊞ Cards</button>
+              <button class="btn-view-toggle active" id="btn-orient" onclick="toggleOrientation()"
+                title="Toggle orientation">↔ Days Top</button>
+              <button class="btn-sm btn-print" onclick="window.print()">🖨 Print</button>
+            </div>
+          </div>
+          <div class="conflict-strip" id="conflict-strip"></div>
+          <div id="tt-body"></div>
+        </div>
+      </div>
+
+    </div>
+    <div style="height:60px"></div>
   </div>
-  <div style="height:60px"></div>
-</div>
 
   <script src="data.js?v=6"></script>
   <script src="app.js?v=6"></script>
