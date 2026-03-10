@@ -4,34 +4,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>UTM Timetable Generator</title>
-
-  <!-- Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
-
-  <!-- Styles -->
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div class="wrap">
 
-  <!-- ══════════════ HEADER ══════════════ -->
+  <!-- HEADER -->
   <header>
     <div class="hdr">
       <div class="brand">
         <div class="brand-icon">🗓</div>
         <div>
           <h1>Timetable Generator</h1>
-          <p>Pilih subjek &amp; section → Jana dan bandingkan jadual</p>
+          <p>Pilih subjek &amp; section — jadual dijana serta-merta</p>
         </div>
       </div>
-      <div class="hdr-badge">Sem 2 2025/2026</div>
+      <div class="hdr-badge">Sem 2 | Sesi 2025/2026</div>
     </div>
   </header>
 
-  <!-- ══════════════ MAIN LAYOUT ══════════════ -->
+  <!-- LAYOUT -->
   <div class="layout">
 
-    <!-- ── SIDEBAR ── -->
+    <!-- SIDEBAR -->
     <div class="sidebar">
 
       <!-- Panel 1: Course Picker -->
@@ -47,7 +43,7 @@
         <div class="clist" id="clist"></div>
       </div>
 
-      <!-- Panel 2: Selected Courses + Section Picker (hidden until a course is chosen) -->
+      <!-- Panel 2: Selected subjects + section picker -->
       <div class="panel" id="sel-panel" style="display:none">
         <div class="panel-hdr">
           <span class="panel-title">Subjek &amp; Section</span>
@@ -57,17 +53,11 @@
           </div>
         </div>
         <div class="sel-area" id="sel-area"></div>
-        <div class="sidebar-foot">
-          <div class="conflict-hint" id="conflict-hint"></div>
-          <button class="btn-gen" id="btn-gen" onclick="generate()" disabled>
-            ✦ Jana Jadual
-          </button>
-        </div>
       </div>
 
-    </div><!-- /sidebar -->
+    </div>
 
-    <!-- ── TIMETABLE ── -->
+    <!-- ── TIMETABLE (realtime render) ── -->
     <div>
       <div class="tt-wrap">
         <div class="tt-hdr">
@@ -77,22 +67,15 @@
           </div>
         </div>
         <div class="conflict-strip" id="conflict-strip"></div>
-        <div id="tt-body">
-          <div class="empty">
-            <div class="empty-ico">📋</div>
-            <h3>Jadual Belum Dijana</h3>
-            <p>Pilih subjek, tetapkan section, kemudian klik "Jana Jadual"</p>
-          </div>
-        </div>
+        <div id="tt-body"></div>
       </div>
     </div>
 
-  </div><!-- /layout -->
+  </div>
 
-  <div style="height: 60px;"></div>
-</div><!-- /wrap -->
+  <div style="height:60px"></div>
+</div>
 
-<!-- Data must load before app logic -->
 <script src="data.js"></script>
 <script src="app.js"></script>
 </body>
