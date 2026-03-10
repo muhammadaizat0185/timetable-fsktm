@@ -164,6 +164,14 @@ function renderSelArea() {
 
   panel.style.display = 'block';
   document.getElementById('cnt-sel').textContent = codes.length;
+
+  // Live credit total in header
+  const cred = totalCredits();
+  const credEl = document.getElementById('cnt-credits');
+  if (credEl) {
+    credEl.textContent = cred + ' kredit';
+    credEl.style.color = cred > 20 ? '#f87171' : cred >= 12 ? '#34d399' : '#fcd34d';
+  }
   area.innerHTML = '';
 
   codes.forEach(code => {
@@ -172,6 +180,7 @@ function renderSelArea() {
     const chosen = selected[code];
     const col    = COLORS[colorMap[code]];
 
+    const credits = getCredits(code);
     const pillsHTML = secs.map(s => {
       const isActive  = chosen === s;
       const hasConflict = isConflictSection(code, s);
@@ -188,7 +197,10 @@ function renderSelArea() {
     block.innerHTML = `
       <div class="sel-top">
         <span class="sel-code" style="color:${col}">${code}</span>
-        <span class="sel-remove" onclick="removeSelected('${code}')">×</span>
+        <span style="display:flex;align-items:center;gap:8px">
+          <span class="credit-badge">${credits} kredit</span>
+          <span class="sel-remove" onclick="removeSelected('${code}')">×</span>
+        </span>
       </div>
       <div class="sel-name">${c.name}</div>
       <div class="sec-pills">${pillsHTML}</div>
@@ -385,10 +397,16 @@ function buildCellHTML(day, time, idx, entries) {
 /* ── Stats row builder ── */
 function buildStatsHTML(lectures, labs, conflictCount) {
   const conflictColor = conflictCount > 0 ? 'var(--red)' : 'var(--green)';
+  const credits = totalCredits();
+  const creditColor = credits > 20 ? 'var(--red)' : credits >= 12 ? 'var(--green)' : 'var(--yellow)';
   return `<div class="stat-row">
     <div class="stat">
       <div class="stat-n" style="color:var(--accent)">${Object.keys(selected).length}</div>
       <div class="stat-l">Subjek</div>
+    </div>
+    <div class="stat">
+      <div class="stat-n" style="color:${creditColor}">${credits}</div>
+      <div class="stat-l">Jumlah Kredit</div>
     </div>
     <div class="stat">
       <div class="stat-n" style="color:#93c5fd">${lectures}</div>
@@ -429,6 +447,21 @@ function typeLabel(type) {
   if (type === 'Lecture')    return 'K';
   if (type === 'Lab/Amali')  return 'A';
   return 'T';
+}
+
+/**
+ * Parse credit hours from course code.
+ * Convention: last 2 digits = credits  e.g. BIT33703 → 03 → 3 credits
+ */
+function getCredits(code) {
+  const match = code.match(/(\d{2})$/);
+  if (!match) return 0;
+  return parseInt(match[1], 10);
+}
+
+/** Total credits for all currently selected courses */
+function totalCredits() {
+  return Object.keys(selected).reduce((sum, code) => sum + getCredits(code), 0);
 }
 
 /* ════════════════════════════════
