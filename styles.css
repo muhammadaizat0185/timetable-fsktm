@@ -555,6 +555,152 @@ header {
   transform: translateY(1px);
 }
 
+.btn-save {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: rgba(79, 142, 247, .1);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .15s;
+  letter-spacing: .5px;
+}
+
+.btn-save:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-save:active {
+  transform: translateY(1px);
+}
+
+/* ════════════════════════════════
+   SAVED TIMETABLES (HISTORY)
+════════════════════════════════ */
+.saved-area {
+  padding: 10px 16px 12px;
+  max-height: 250px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.saved-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  background: var(--s2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+
+.saved-card:hover {
+  border-color: var(--border2);
+  transform: translateY(-1px);
+  background: var(--s3);
+}
+
+.saved-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 3px;
+}
+
+.saved-meta {
+  font-size: 10px;
+  color: var(--muted);
+  font-family: 'DM Mono', monospace;
+}
+
+.saved-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-load {
+  padding: 5px 12px;
+  font-size: 11px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  background: rgba(16, 185, 129, .1);
+  color: #10b981;
+  border-color: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all .15s;
+}
+.btn-load:hover {
+  background: #10b981;
+  color: #fff;
+}
+
+.btn-del {
+  padding: 5px 12px;
+  font-size: 11px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  background: rgba(240, 82, 82, .1);
+  color: var(--red);
+  border-color: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all .15s;
+}
+.btn-del:hover {
+  background: var(--red);
+  color: #fff;
+}
+
+/* ════════════════════════════════
+   MODALS
+════════════════════════════════ */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.2s ease;
+}
+
+.modal.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-content {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  width: 90%;
+  max-width: 400px;
+  transform: translateY(20px) scale(0.95);
+  transition: all 0.2s ease;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.modal.show .modal-content {
+  transform: translateY(0) scale(1);
+}
+
 /* ════════════════════════════════
    TIMETABLE PANEL
 ════════════════════════════════ */
@@ -745,6 +891,7 @@ header {
   height: 58px;
   vertical-align: top;
   position: relative;
+  padding: 0; /* Important: removes default padding so absolute inset fills perfectly */
 }
 
 .tt-table td.day-td {
@@ -794,6 +941,7 @@ header {
   transition: transform .1s;
   display: flex;
   flex-direction: column;
+  min-height: calc(100% - 4px); /* ensure it stretches to fill the cell */
 }
 
 .slot:hover {
@@ -1777,4 +1925,23 @@ header {
     size: landscape;
     margin: 10mm;
   }
+}
+
+.loader-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 15, 25, 0.85);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: white;
+  font-family: 'Syne', sans-serif;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
