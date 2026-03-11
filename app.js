@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════
-   UTM Timetable Generator — app.js
+   UTHM Timetable Generator — app.js
    ═══════════════════════════════════════════════ */
 
 const TIME_SLOTS = [
@@ -21,10 +21,11 @@ const COLOR_PALETTE = [
 ];
 
 let selected = {}, colorMap = {}, customColors = {}, colorIdx = 0, filtered = [];
+let savedTimetables = JSON.parse(localStorage.getItem('uthm-tg-saved') || '[]');
 // 'table' | 'cards'  — auto-set per breakpoint, user can override
 let viewMode = (window.innerWidth <= 768) ? 'cards' : 'table';
 // 'days-top' | 'days-left'
-let layoutOrientation = localStorage.getItem('utm-tg-orientation') || 'days-top';
+let layoutOrientation = localStorage.getItem('uthm-tg-orientation') || 'days-top';
 
 /* ════ i18n & THEME ════ */
 const DICT = {
@@ -43,7 +44,21 @@ const DICT = {
     legendCode: "Subject:",
     legendNight: "★=Night",
     legendType: "L=Lecture P=Lab T=Tutorial",
-    noSchedule: "No Schedule in System"
+    noSchedule: "No Schedule in System",
+    savedTimetables: "Saved Timetables",
+    saveBtn: "Save",
+    saveModalTitle: "Save Timetable",
+    saveModalDesc: "Enter a name for this timetable (e.g. 'Draft 1', 'Final').",
+    cancelBtn: "Cancel",
+    saveConfirmBtn: "Save",
+    loadBtn: "Edit",
+    delBtn: "Delete",
+    noSaved: "No saved timetables yet.",
+    dtSection: "Sec",
+    dtType: "Type",
+    dtTime: "Time",
+    dtVenue: "Venue",
+    dtLecturer: "Lecturer"
   },
   ms: {
     subtitle: "Pilih subjek & section — jadual dijana serta-merta",
@@ -60,11 +75,25 @@ const DICT = {
     legendCode: "Subjek:",
     legendNight: "★=Malam",
     legendType: "K=Kuliah A=Amali T=Tutorial",
-    noSchedule: "Tiada Jadual Dalam Sistem"
+    noSchedule: "Tiada Jadual Dalam Sistem",
+    savedTimetables: "Jadual Disimpan",
+    saveBtn: "Simpan",
+    saveModalTitle: "Simpan Jadual",
+    saveModalDesc: "Masukkan nama untuk jadual ini (cth: 'Draf 1', 'Jadual Penuh').",
+    cancelBtn: "Batal",
+    saveConfirmBtn: "Simpan",
+    loadBtn: "Edit",
+    delBtn: "Padam",
+    noSaved: "Tiada jadual disimpan.",
+    dtSection: "Seksyen",
+    dtType: "Jenis",
+    dtTime: "Masa",
+    dtVenue: "Lokasi",
+    dtLecturer: "Pensyarah"
   }
 };
 
-let currentLang = localStorage.getItem('utm-tg-lang') || 'ms';
+let currentLang = localStorage.getItem('uthm-tg-lang') || 'ms';
 
 function applyLang() {
   const t = DICT[currentLang];
@@ -86,12 +115,12 @@ function applyLang() {
 
 function toggleLang() {
   currentLang = currentLang === 'ms' ? 'en' : 'ms';
-  localStorage.setItem('utm-tg-lang', currentLang);
+  localStorage.setItem('uthm-tg-lang', currentLang);
   applyLang();
 }
 
 function initTheme() {
-  const saved = localStorage.getItem('utm-tg-theme') || 'dark';
+  const saved = localStorage.getItem('uthm-tg-theme') || 'dark';
   if (saved === 'light') document.documentElement.setAttribute('data-theme', 'light');
 }
 
@@ -100,10 +129,10 @@ function toggleTheme() {
   const isLight = html.getAttribute('data-theme') === 'light';
   if (isLight) {
     html.removeAttribute('data-theme');
-    localStorage.setItem('utm-tg-theme', 'dark');
+    localStorage.setItem('uthm-tg-theme', 'dark');
   } else {
     html.setAttribute('data-theme', 'light');
-    localStorage.setItem('utm-tg-theme', 'light');
+    localStorage.setItem('uthm-tg-theme', 'light');
   }
 }
 
@@ -123,7 +152,7 @@ function setViewMode(mode) {
 /* ════ ORIENTATION (days-top / days-left) ════ */
 function setOrientation(orient) {
   layoutOrientation = orient;
-  localStorage.setItem('utm-tg-orientation', orient);
+  localStorage.setItem('uthm-tg-orientation', orient);
   const btn = document.getElementById('btn-orient');
   if (btn) {
     btn.innerHTML = orient === 'days-top'
@@ -162,6 +191,7 @@ function init() {
   setOrientation(layoutOrientation);
   filtered = Object.keys(COURSES).sort();
   renderList(filtered);
+  renderSavedList();
   document.getElementById('cnt-all').textContent = filtered.length;
   renderTimetable();
 }
@@ -567,23 +597,21 @@ function renderTableCell(cell, isTransposed = false) {
       const col = getSubjectColor(e.code);
       let tStart = e.time_start || '', tEnd = e.time_end || '';
       let confDurLabel = `<div class="slot-dur desktop-hide" style="font-size:7px;margin-top:1px">${format12Hour(tStart)} - ${format12Hour(tEnd)}</div>`;
-      return `<div class="conflict-inner" style="height:${h}px;top:${idx * (h + 2) + 2}px;border-color:${col}40;background:${col}18"><div class="slot-code" style="color:${col}">⚠ ${e.code}</div><div style="font-size:8px;opacity:.7">${typeLabel(e.type)}·${e.sec}</div>${confDurLabel}</div>`;
+      return `<div class="conflict-inner" style="height:${h}px;top:${idx * (h + 2) + 2}px;border-color:${col}40;background:${col}18" onclick="showDetailModal(this)" data-info="${encodeURIComponent(JSON.stringify(e))}"><div class="slot-code" style="color:${col}">⚠ ${e.code}</div><div style="font-size:8px;opacity:.7">${typeLabel(e.type)}·${e.sec}</div>${confDurLabel}</div>`;
     }).join('');
     return `<td class="conflict-cell">${inner}</td>`;
   }
   const e = cell, ts = typeLabel(e.type);
   const col = getSubjectColor(e.code);
   const venue = (e.venue || '').replace('I-', '').substring(0, 16);
-  
   // FIX: Dynamically switch between rowspan and colspan
   const spanAttr = isTransposed ? 'rowspan' : 'colspan';
   const cs = e.colspan > 1 ? ` ${spanAttr}="${e.colspan}"` : '';
-  
   let tStart = e.time_start || '', tEnd = e.time_end || '';
   let durLabel = e.duration > 1
     ? `<div class="slot-dur">${format12Hour(tStart)} - ${format12Hour(tEnd)}</div>`
     : `<div class="slot-dur desktop-hide">${format12Hour(tStart)} - ${format12Hour(tEnd)}</div>`;
-  return `<td${cs}><div class="slot type-${ts}" style="background:${col}22;border-left:3px solid ${col};color:${col}" title="${e.code} ${e.sec}&#10;${e.type}&#10;${e.day} ${e.time_start}–${e.time_end || ''}&#10;${e.venue}&#10;${e.lecturer}">
+  return `<td${cs}><div class="slot type-${ts}" style="background:${col}22;border-left:3px solid ${col};color:${col}" title="${e.code} ${e.sec}&#10;${e.type}&#10;${e.day} ${e.time_start}–${e.time_end || ''}&#10;${e.venue}&#10;${e.lecturer}" onclick="showDetailModal(this)" data-info="${encodeURIComponent(JSON.stringify(e))}">
     <div class="slot-code">${e.code}</div>
     <div class="slot-meta">${e.sec} <span class="slot-type-badge" style="background:${col}33">${ts}</span></div>
     ${venue ? `<div class="slot-venue">${venue}</div>` : ''}
@@ -633,7 +661,7 @@ function buildCardsHTML(grid) {
         const confTag = e.isConflict ? `<span class="sc-tag is-conflict">⚠ KONFLIK</span>` : '';
         const venueTag = venue ? `<span class="sc-tag">${venue.substring(0, 22)}</span>` : '';
 
-        html += `<div class="slot-card" style="border-left-color:${col};background:${col}12">
+        html += `<div class="slot-card" style="border-left-color:${col};background:${col}12" onclick="showDetailModal(this)" data-info="${encodeURIComponent(JSON.stringify(e))}">
           <div class="sc-code" style="color:${col}">${e.code}</div>
           <div class="sc-time">${timeStr}</div>
           <div class="sc-name">${name}</div>
@@ -703,6 +731,138 @@ function format12Hour(t) {
   let h12 = h % 12;
   if (h12 === 0) h12 = 12;
   return `${h12.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}${ampm}`;
+}
+
+/* ════ SAVED TIMETABLES (HISTORY) ════ */
+function renderSavedList() {
+  const t = DICT[currentLang];
+  const container = document.getElementById('saved-panel');
+  const area = document.getElementById('saved-area');
+  const count = document.getElementById('cnt-saved');
+
+  if (savedTimetables.length === 0) {
+    container.style.display = 'none';
+    return;
+  }
+  container.style.display = 'block';
+  count.textContent = savedTimetables.length;
+
+  let html = '';
+  // Show newest first
+  for (let i = savedTimetables.length - 1; i >= 0; i--) {
+    const s = savedTimetables[i];
+    const dateStr = new Date(s.timestamp).toLocaleString(currentLang === 'ms' ? 'ms-MY' : 'en-US', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    const subjs = Object.keys(s.selected).length;
+
+    html += `<div class="saved-card" onclick="loadTimetable('${s.id}')">
+      <div style="flex:1;min-width:0;padding-right:10px">
+        <div class="saved-name">${s.name}</div>
+        <div class="saved-meta">${subjs} ${t.stats.subj} • ${dateStr}</div>
+      </div>
+      <div class="saved-actions">
+        <button class="btn-sm btn-load" onclick="event.stopPropagation(); loadTimetable('${s.id}')" title="${t.loadBtn}">${t.loadBtn}</button>
+        <button class="btn-sm btn-del" onclick="event.stopPropagation(); deleteTimetable('${s.id}')" title="${t.delBtn}">✕</button>
+      </div>
+    </div>`;
+  }
+  area.innerHTML = html;
+}
+
+function promptSaveTimetable() {
+  if (Object.keys(selected).length === 0) return;
+  const input = document.getElementById('save-name-input');
+  // Default name: current date
+  const defaultName = new Date().toLocaleString(currentLang === 'ms' ? 'ms-MY' : 'en-US', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  input.value = currentLang === 'ms' ? `Jadual ${defaultName}` : `Draft ${defaultName}`;
+  document.getElementById('save-modal').classList.add('show');
+  input.focus();
+}
+
+function closeSaveModal() {
+  document.getElementById('save-modal').classList.remove('show');
+}
+
+function confirmSaveTimetable() {
+  const name = document.getElementById('save-name-input').value.trim() || 'Untitled Timetable';
+
+  const newSave = {
+    id: 'tt_' + Date.now(),
+    name: name,
+    timestamp: Date.now(),
+    selected: JSON.parse(JSON.stringify(selected)), // deep copy
+    colorMap: JSON.parse(JSON.stringify(colorMap)),
+    customColors: JSON.parse(JSON.stringify(customColors)),
+    colorIdx: colorIdx
+  };
+
+  savedTimetables.push(newSave);
+  localStorage.setItem('uthm-tg-saved', JSON.stringify(savedTimetables));
+
+  closeSaveModal();
+  renderSavedList();
+}
+
+function loadTimetable(id) {
+  const found = savedTimetables.find(s => s.id === id);
+  if (!found) return;
+
+  selected = JSON.parse(JSON.stringify(found.selected));
+  colorMap = JSON.parse(JSON.stringify(found.colorMap || {}));
+  customColors = JSON.parse(JSON.stringify(found.customColors || {}));
+  colorIdx = found.colorIdx || 0;
+
+  // Clear search and refresh lists
+  document.getElementById('srch').value = '';
+  filterList();
+  renderSelArea();
+  renderTimetable();
+
+  // Flash effect on timetable
+  const ttWrap = document.querySelector('.tt-wrap');
+  ttWrap.style.transition = 'none';
+  ttWrap.style.opacity = '0.4';
+  setTimeout(() => {
+    ttWrap.style.transition = 'opacity 0.3s ease';
+    ttWrap.style.opacity = '1';
+  }, 50);
+}
+
+function deleteTimetable(id) {
+  if (!confirm(currentLang === 'ms' ? 'Pasti memadam jadual ini?' : 'Delete this saved timetable?')) return;
+  savedTimetables = savedTimetables.filter(s => s.id !== id);
+  localStorage.setItem('uthm-tg-saved', JSON.stringify(savedTimetables));
+  renderSavedList();
+}
+
+/* ════ MODALS ════ */
+function showDetailModal(el) {
+  const e = JSON.parse(decodeURIComponent(el.dataset.info));
+  const t = DICT[currentLang];
+
+  document.getElementById('detail-code').textContent = e.code;
+  const name = (COURSES[e.code] && COURSES[e.code].name) ? COURSES[e.code].name : '';
+  document.getElementById('detail-name').textContent = name;
+
+  document.getElementById('detail-sec').textContent = e.sec;
+
+  const typeFull = e.type === 'Lecture' ? (currentLang === 'ms' ? 'Kuliah' : 'Lecture')
+    : e.type === 'Lab/Amali' ? (currentLang === 'ms' ? 'Amali' : 'Lab')
+      : (currentLang === 'ms' ? 'Tutorial' : 'Tutorial');
+  document.getElementById('detail-type').textContent = typeFull;
+
+  const tStart = e.time_start || '';
+  const tEnd = e.time_end || '';
+  const timeStr = `${t.days[e.day]} • ${format12Hour(tStart)}${tEnd ? ' – ' + format12Hour(tEnd) : ''}`;
+  document.getElementById('detail-time').textContent = timeStr;
+
+  document.getElementById('detail-venue').textContent = (e.venue || '-').replace('I-', '');
+  document.getElementById('detail-lecturer').textContent = (e.lecturer || '-').replace('I-', '');
+
+  document.getElementById('detail-modal').classList.add('show');
+}
+
+function closeDetailModal() {
+  document.getElementById('detail-modal').classList.remove('show');
 }
 
 document.addEventListener('DOMContentLoaded', init);
