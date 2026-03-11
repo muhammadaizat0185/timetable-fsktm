@@ -65,7 +65,8 @@ const DICT = {
     uploadErrText: "Please upload a PDF or Image file.",
     uploadFailText: "Failed to extract text. Please try a clearer file.",
     uploadNoSubjText: "No subjects found. Please try a clearer file.",
-    uploadSuccessText: "Upload successful! Found {count} subjects."
+    uploadSuccessText: "Upload successful! Found {count} subjects.",
+    exportCal: "Export to Calendar"
   },
   ms: {
     subtitle: "Pilih subjek & section — jadual dijana serta-merta",
@@ -103,7 +104,8 @@ const DICT = {
     uploadErrText: "Sila muat naik fail PDF atau Imej.",
     uploadFailText: "Gagal membaca teks. Sila cuba fail lain.",
     uploadNoSubjText: "Tiada subjek ditemui. Sila cuba fail lain.",
-    uploadSuccessText: "Berjaya! Menemui {count} subjek."
+    uploadSuccessText: "Berjaya! Menemui {count} subjek.",
+    exportCal: "Eksport Kalendar"
   }
 };
 
@@ -1058,4 +1060,125 @@ function processExtractedText(text) {
   renderTimetable();
 
   alert(t.uploadSuccessText.replace('{count}', count));
+}
+
+/* ════ CALENDAR EXPORT LOGIC ════ */
+
+function openExportModal() {
+  if (Object.keys(selected).length === 0) {
+    alert(currentLang === 'ms' ? 'Sila pilih subjek dahulu!' : 'Please select subjects first!');
+    return;
+  }
+
+  const modal = document.getElementById('export-modal');
+  const startInput = document.getElementById('export-start');
+
+  // Set default start date to the upcoming Monday
+  const today = new Date();
+  const nextMonday = new Date(today);
+  nextMonday.setDate(today.getDate() + ((1 + 7 - today.getDay()) % 7 || 7));
+
+  startInput.value = nextMonday.toISOString().split('T')[0];
+  updateEndDate(); // Trigger the 15-week calculation immediately
+
+  // Listen for changes so if the user picks a new start date, the end date updates
+  startInput.addEventListener('change', updateEndDate);
+
+  document.getElementById('export-title').textContent = currentLang === 'ms' ? 'Eksport ke Kalendar' : 'Export to Calendar';
+
+  requestAnimationFrame(() => modal.classList.add('open'));
+}
+
+function updateEndDate() {
+  const startInput = document.getElementById('export-start').value;
+  if (!startInput) return;
+
+  const startDate = new Date(startInput);
+  // Add exactly 15 weeks (105 days)
+  startDate.setDate(startDate.getDate() + (15 * 7));
+
+  document.getElementById('export-end').value = startDate.toISOString().split('T')[0];
+}
+
+function closeExportModal() {
+  document.getElementById('export-modal').classList.remove('open');
+}
+
+function generateICS() {
+  const startInput = document.getElementById('export-start').value;
+  const endInput = document.getElementById('export-end').value;
+
+  if (!startInput || !endInput) return;
+
+  closeExportModal();
+
+  let ics = "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//UTM Timetable Generator//EN\n";
+  const semesterStart = new Date(startInput);
+
+  // Format the 'UNTIL' date string for the calendar (Must be UTC format: YYYYMMDDTHHMMSSZ)
+  const endDateObj = new Date(endInput);
+  endDateObj.setUTCHours(23, 59, 59);
+  const untilStr = endDateObj.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+
+  const dayMap = { 'Monday': 'MO', 'Tuesday': 'TU', 'Wednesday': 'WE', 'Thursday': 'TH', 'Friday': 'FR' };
+  const dayNumMap = { 'Monday': 1, 'Tuesday': 2, 'Wednesday': 3, 'Thursday': 4, 'Friday': 5 };
+
+  for (const [code, sec] of Object.entries(selected)) {
+    const c = COURSES[code];
+    const slots = c.sections[sec] || [];
+
+    slots.forEach(slot => {
+      const startTimeStr = (slot.time_start || '').replace('.', ':');
+      const startIdx = TIME_SLOTS.findIndex(t => t.startsWith(startTimeStr));
+      if (startIdx === -1) return;
+
+      const dur = slot.duration || 1;
+
+      // Base 24-hour calculation
+      let startHour = parseInt(TIME_SLOTS[startIdx].split(':')[0], 10);
+      const isPM = (startHour >= 1 && startHour <= 7) || TIME_SLOTS[startIdx].includes('(eve)') || startHour === 12;
+      let h24 = startHour % 12;
+      if (isPM) h24 += 12;
+      let endHour = h24 + dur;
+
+      const formatTime = (h) => `${h.toString().padStart(2, '0')}0000`;
+
+      // Calculate the very first date this specific class occurs on or after the chosen Semester Start Date
+      const classDate = new Date(semesterStart);
+      let daysToAdd = dayNumMap[slot.day] - classDate.getDay();
+      if (daysToAdd < 0) daysToAdd += 7; // If class day is behind start day, push to next week
+      classDate.setDate(classDate.getDate() + daysToAdd);
+
+      const formatDate = (d) => {
+        return `${d.getFullYear()}${(d.getMonth() + 1).toString().padStart(2, '0')}${d.getDate().toString().padStart(2, '0')}`;
+      };
+
+      const dateStr = formatDate(classDate);
+      const icsStart = `${dateStr}T${formatTime(h24)}`;
+      const icsEnd = `${dateStr}T${formatTime(endHour)}`;
+
+      ics += `BEGIN:VEVENT\n`;
+      ics += `UID:${code}-${sec}-${slot.day}-${h24}@utm-timetable\n`;
+      ics += `SUMMARY:${code} - ${c.name}\n`;
+      ics += `DESCRIPTION:Section: ${sec} | Type: ${typeLabel(slot.type)} | Lecturer: ${slot.lecturer || 'Unknown'}\n`;
+      ics += `LOCATION:${(slot.venue || '').trim()}\n`;
+      ics += `DTSTART;TZID=Asia/Kuala_Lumpur:${icsStart}\n`;
+      ics += `DTEND;TZID=Asia/Kuala_Lumpur:${icsEnd}\n`;
+      // Instead of COUNT, we now use UNTIL
+      ics += `RRULE:FREQ=WEEKLY;UNTIL=${untilStr};BYDAY=${dayMap[slot.day]}\n`;
+      ics += `END:VEVENT\n`;
+    });
+  }
+
+  ics += "END:VCALENDAR";
+
+  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Jadual_UTM.ics`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
 }
