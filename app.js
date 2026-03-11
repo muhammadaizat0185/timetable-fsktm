@@ -40,10 +40,10 @@ const DICT = {
     timetableTitle: "Timetable",
     hari: "Day",
     days: { Monday: 'Monday', Tuesday: 'Tuesday', Wednesday: 'Wednesday', Thursday: 'Thursday', Friday: 'Friday' },
-    stats: { subj: "Subjects", cred: "Total Credits", lec: "Lecture (L)", lab: "Lab (P)", conf: "Conflicts" },
+    stats: { subj: "Subjects", cred: "Total Credits", lec: "Lecture (K)", lab: "Lab (A)", conf: "Conflicts" },
     legendCode: "Subject:",
     legendNight: "★=Night",
-    legendType: "L=Lecture P=Lab T=Tutorial",
+    legendType: "K=Lecture A=Lab T=Tutorial",
     noSchedule: "No Schedule in System",
     savedTimetables: "Saved Timetables",
     saveBtn: "Save",
@@ -58,7 +58,14 @@ const DICT = {
     dtType: "Type",
     dtTime: "Time",
     dtVenue: "Venue",
-    dtLecturer: "Lecturer"
+    dtLecturer: "Lecturer",
+    uploadBtn: "Upload Slip",
+    parsingPdfText: "Parsing PDF...",
+    parsingOCRText: "Analyzing Image (OCR)...",
+    uploadErrText: "Please upload a PDF or Image file.",
+    uploadFailText: "Failed to extract text. Please try a clearer file.",
+    uploadNoSubjText: "No subjects found. Please try a clearer file.",
+    uploadSuccessText: "Upload successful! Found {count} subjects."
   },
   ms: {
     subtitle: "Pilih subjek & section — jadual dijana serta-merta",
@@ -89,7 +96,14 @@ const DICT = {
     dtType: "Jenis",
     dtTime: "Masa",
     dtVenue: "Lokasi",
-    dtLecturer: "Pensyarah"
+    dtLecturer: "Pensyarah",
+    uploadBtn: "Muat Naik Slip",
+    parsingPdfText: "Membaca PDF...",
+    parsingOCRText: "Menganalisis Imej (OCR)...",
+    uploadErrText: "Sila muat naik fail PDF atau Imej.",
+    uploadFailText: "Gagal membaca teks. Sila cuba fail lain.",
+    uploadNoSubjText: "Tiada subjek ditemui. Sila cuba fail lain.",
+    uploadSuccessText: "Berjaya! Menemui {count} subjek."
   }
 };
 
@@ -657,7 +671,7 @@ function buildCardsHTML(grid) {
         const tStart = e.time_start || '';
         const tEnd = e.time_end || '';
         const timeStr = format12Hour(tStart) + (tEnd ? ' – ' + format12Hour(tEnd) : '');
-        const typeFull = ts === 'K' ? 'Kuliah' : ts === 'A' ? 'Amali' : ts === 'L' ? 'Lecture' : ts === 'P' ? 'Lab' : 'Tutorial';
+        const typeFull = ts === 'K' ? 'Kuliah' : ts === 'A' ? 'Amali' : 'Tutorial';
         const confTag = e.isConflict ? `<span class="sc-tag is-conflict">⚠ KONFLIK</span>` : '';
         const venueTag = venue ? `<span class="sc-tag">${venue.substring(0, 22)}</span>` : '';
 
@@ -706,11 +720,7 @@ function buildLegendHTML() {
 
 /* ════ UTILITY ════ */
 function typeLabel(type) {
-  if (currentLang === 'ms') {
-    return type === 'Lecture' ? 'K' : type === 'Lab/Amali' ? 'A' : 'T';
-  } else {
-    return type === 'Lecture' ? 'L' : type === 'Lab/Amali' ? 'P' : 'T';
-  }
+  return type === 'Lecture' ? 'K' : type === 'Lab/Amali' ? 'A' : 'T';
 }
 function getCredits(code) { const m = code.match(/(\d{2})$/); return m ? parseInt(m[1], 10) : 0; }
 function totalCredits() { return Object.keys(selected).reduce((s, c) => s + getCredits(c), 0); }
@@ -866,3 +876,186 @@ function closeDetailModal() {
 }
 
 document.addEventListener('DOMContentLoaded', init);
+
+/* ════ REGISTRATION SLIP PARSING (PDF & OCR) ════ */
+function setLoaderText(text) {
+  const el = document.getElementById('loader-text');
+  if (el) el.textContent = text;
+}
+
+function showLoader() {
+  document.getElementById('upload-loader').style.display = 'flex';
+}
+
+function hideLoader() {
+  document.getElementById('upload-loader').style.display = 'none';
+  document.getElementById('slip-upload').value = '';
+}
+
+async function handleSlipUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const t = DICT[currentLang];
+  showLoader();
+
+  try {
+    let extractedText = '';
+    if (file.type === 'application/pdf') {
+      extractedText = await parsePdfSlip(file);
+    } else if (file.type.startsWith('image/')) {
+      extractedText = await parseImageSlip(file);
+    } else {
+      alert(t.uploadErrText);
+      return hideLoader();
+    }
+
+    if (!extractedText || !extractedText.trim()) {
+      alert(t.uploadFailText);
+      return hideLoader();
+    }
+
+    processExtractedText(extractedText);
+  } catch (err) {
+    console.error(err);
+    alert('Error: ' + err.message);
+  }
+
+  hideLoader();
+}
+
+async function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    if (document.querySelector(`script[src="${src}"]`)) return resolve();
+    const script = document.createElement('script');
+    script.src = src;
+    script.onload = resolve;
+    script.onerror = reject;
+    document.head.appendChild(script);
+  });
+}
+
+async function parsePdfSlip(file) {
+  const t = DICT[currentLang];
+  setLoaderText(t.parsingPdfText);
+  await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+  const arrayBuffer = await file.arrayBuffer();
+  const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+  let text = '';
+  for (let i = 1; i <= pdf.numPages; i++) {
+    const page = await pdf.getPage(i);
+    const content = await page.getTextContent();
+    const strings = content.items.map(item => item.str);
+    text += strings.join(' ') + '\n';
+  }
+  return text;
+}
+
+async function parseImageSlip(file) {
+  const t = DICT[currentLang];
+  setLoaderText(t.parsingOCRText);
+  await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
+
+  const worker = await Tesseract.createWorker('eng');
+  const ret = await worker.recognize(file);
+  await worker.terminate();
+  return ret.data.text;
+}
+
+function processExtractedText(text) {
+  const normalizedText = text.replace(/[\n\r]/g, ' ').replace(/\s+/g, ' ');
+  const foundSubjects = {};
+
+  // Clean OCR common mistakes in course codes (e.g. B1T10703 -> BIT10703, U0I -> UQI)
+  let cleanText = normalizedText;
+
+  // Try matching directly from database to be fuzzy-proof
+  Object.keys(COURSES).forEach(code => {
+    // Attempt exact match first
+    let hasMatch = false;
+    let matchIndex = -1;
+
+    if (cleanText.includes(code)) {
+      hasMatch = true;
+      matchIndex = cleanText.indexOf(code);
+    } else {
+      // Create a regex allowing for 1 or l or I swaps, or 0/O swaps in the code
+      let looseRegexStr = code.split('').map(c => {
+        if (['1', 'I', 'i', 'l', 'L'].includes(c)) return '[1IiL]';
+        if (['0', 'O', 'o'].includes(c)) return '[0Oo]';
+        return c;
+      }).join('');
+      const looseRegex = new RegExp(looseRegexStr, 'g');
+      const fuzzyMatches = [...cleanText.matchAll(looseRegex)];
+      if (fuzzyMatches.length > 0) {
+        hasMatch = true;
+        matchIndex = fuzzyMatches[0].index;
+      }
+    }
+
+    if (hasMatch) {
+      // We found the course code. Now look ahead for the section number.
+      // E.g: "BIT10703 DATA STRUCTURE AND ALGORITHM 1 DT 3"
+      const afterCode = cleanText.substring(matchIndex + code.length, matchIndex + code.length + 100);
+
+      const availableSections = Object.keys(COURSES[code].sections);
+
+      // Look for the first standalone number word (1, 2, 31, etc)
+      const numberMatches = [...afterCode.matchAll(/\b(\d+)\b/g)];
+
+      let matchedSection = null;
+      for (const numMatch of numberMatches) {
+        const num = numMatch[1];
+        if (availableSections.includes('S' + num) || availableSections.includes(num)) {
+          matchedSection = 'S' + num;
+          break; // First matching valid section
+        }
+      }
+
+      // Fallback
+      if (!matchedSection && availableSections.length > 0) {
+        if (availableSections.length === 1) matchedSection = availableSections[0];
+        else if (availableSections.includes('S1')) matchedSection = 'S1';
+        else matchedSection = availableSections[0];
+      }
+
+      if (matchedSection) {
+        foundSubjects[code] = matchedSection;
+      }
+    }
+  });
+
+  const count = Object.keys(foundSubjects).length;
+  const t = DICT[currentLang];
+  if (count === 0) {
+    alert(t.uploadNoSubjText);
+    return;
+  }
+
+  // Clear and Populate
+  selected = foundSubjects;
+  colorMap = {};
+  customColors = {};
+  colorIdx = 0;
+
+  // Shuffle indices so each upload gets a random color order
+  const shuffledIndices = [...Array(COLORS.length).keys()].sort(() => 0.5 - Math.random());
+
+  Object.keys(selected).forEach((code, i) => {
+    const idx = shuffledIndices[i % shuffledIndices.length];
+    colorMap[code] = idx;              // index (matches toggleCourse pattern)
+    customColors[code] = COLORS[idx];  // hex so getSubjectColor() picks it up
+    colorIdx++;
+  });
+
+  localStorage.setItem('uthm-tg-sel', JSON.stringify(selected));
+  localStorage.setItem('uthm-tg-colors', JSON.stringify(colorMap));
+
+  renderSelArea();
+  filterList();
+  renderTimetable();
+
+  alert(t.uploadSuccessText.replace('{count}', count));
+}
