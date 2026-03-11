@@ -532,7 +532,7 @@ function buildTableDaysTop(grid, t) {
   DAYS.forEach(day => {
     html += `<tr><td class="day-td">${t.days[day]}</td>`;
     TIME_SLOTS.forEach((time, i) => {
-      html += renderTableCell(grid[day][i]);
+      html += renderTableCell(grid[day][i], false); // <-- Add false here
     });
     html += `</tr>`;
   });
@@ -551,14 +551,14 @@ function buildTableDaysLeft(grid, t) {
     const timeLabel = `<div style="line-height:1.3;text-align:right">${parts[0]}<br><span style="opacity:0.6;font-size:8px">${parts[1] || ''}</span></div>`;
     html += `<tr><td class="day-td time-td">${timeLabel}</td>`;
     DAYS.forEach(day => {
-      html += renderTableCell(grid[day][i]);
+      html += renderTableCell(grid[day][i], true); // <-- Add true here
     });
     html += `</tr>`;
   });
   return html + `</tbody></table></div>`;
 }
 
-function renderTableCell(cell) {
+function renderTableCell(cell, isTransposed = false) {
   if (cell === 'skip') return '';
   if (cell === null) return `<td></td>`;
   if (Array.isArray(cell)) {
@@ -574,7 +574,11 @@ function renderTableCell(cell) {
   const e = cell, ts = typeLabel(e.type);
   const col = getSubjectColor(e.code);
   const venue = (e.venue || '').replace('I-', '').substring(0, 16);
-  const cs = e.colspan > 1 ? ` colspan="${e.colspan}"` : '';
+  
+  // FIX: Dynamically switch between rowspan and colspan
+  const spanAttr = isTransposed ? 'rowspan' : 'colspan';
+  const cs = e.colspan > 1 ? ` ${spanAttr}="${e.colspan}"` : '';
+  
   let tStart = e.time_start || '', tEnd = e.time_end || '';
   let durLabel = e.duration > 1
     ? `<div class="slot-dur">${format12Hour(tStart)} - ${format12Hour(tEnd)}</div>`
